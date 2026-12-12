@@ -10,6 +10,8 @@
 h1,h2,h3,.logo{font-family:'Orbitron',sans-serif}
 body{background:var(--bg);color:#f8fafc;min-height:100vh;overflow-x:hidden}
 canvas#net{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 30% 20%,#161229 0%,#081426 55%,#03050a 100%)}
+.lazer{position:fixed;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--r),transparent);box-shadow:0 0 18px var(--r);z-index:1;pointer-events:none;opacity:.65;animation:lz 6s linear infinite}
+@keyframes lz{0%{top:-5%}100%{top:105%}}
 nav,.wrap,.menu,.modal{position:relative;z-index:2}
 nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(5,7,14,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,42,109,.3)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none;font-size:.95rem}
@@ -19,24 +21,28 @@ nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;
 .menu.open{display:flex;flex-direction:column;gap:4px}.menu a,.menu button{background:none;border:none;text-align:left;color:#e2e8f0;text-decoration:none;padding:10px;border-radius:8px;font-size:.85rem;cursor:pointer}
 .wrap{max-width:620px;margin:0 auto;padding:28px 18px 70px;display:flex;flex-direction:column;gap:38px}
 .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-.ring{width:128px;height:128px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--p),var(--r),#9b5de5);box-shadow:0 0 30px var(--g);animation:flt 4s ease-in-out infinite}
+.ring{width:128px;height:128px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--p),var(--r),#9b5de5);animation:flt 4s ease-in-out infinite,pls 3s ease-in-out infinite}
 @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pls{0%,100%{box-shadow:0 0 22px var(--g),0 0 12px rgba(255,42,109,.4)}50%{box-shadow:0 0 30px rgba(255,42,109,.85),0 0 45px rgba(255,42,109,.4)}}
 .ring-in{width:100%;height:100%;border-radius:50%;background:rgba(7,11,20,.85);display:flex;align-items:center;justify-content:center;font-size:2.9rem}
 .badge{padding:6px 14px;border-radius:99px;background:rgba(255,42,109,.12);border:1px solid rgba(255,42,109,.4);color:#ff759f;font-size:.78rem}
 h1{font-size:1.95rem;font-weight:900}h1 span{background:linear-gradient(90deg,var(--p),#00bbf9,var(--r));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .sub{color:#cbd5e1;font-size:.85rem;min-height:20px}
-.motto{width:100%;padding:14px;border-radius:14px;background:var(--c);backdrop-filter:blur(7px);border:1px solid rgba(255,42,109,.3);color:#e2e8f0;font-size:.84rem}.motto strong{color:var(--p)}
+.motto,.card,.box{position:relative;overflow:hidden;background:var(--c);backdrop-filter:blur(7px);border-radius:16px}
+.motto{width:100%;padding:14px;border:1px solid rgba(255,42,109,.3);color:#e2e8f0;font-size:.84rem}.motto strong{color:var(--p)}
+.motto::after,.card::after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,42,109,.18),transparent);animation:shn 5s infinite}
+@keyframes shn{0%{left:-100%}40%,100%{left:150%}}
 .btns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn1,.btn2{padding:13px;border-radius:12px;font-weight:800;font-size:.88rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
 .btn1{border:none;background:linear-gradient(90deg,var(--p),#00bbf9);color:#040812;box-shadow:0 4px 18px var(--g)}
 .btn2{border:1px solid rgba(255,42,109,.45);background:var(--c);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.st{background:var(--c);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 8px;text-align:center;backdrop-filter:blur(7px)}.st b{display:block;font-family:'Orbitron';font-size:1.05rem;color:var(--p);margin-bottom:4px}.st.rd b{color:var(--r)}.st span{font-size:.72rem;color:#94a3b8}
+.st{background:var(--c);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 8px;text-align:center}.st b{display:block;font-family:'Orbitron';font-size:1.05rem;color:var(--p);margin-bottom:4px}.st.rd b{color:var(--r)}.st span{font-size:.72rem;color:#94a3b8}
 .skills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .sk{padding:7px 12px;border-radius:10px;background:var(--c);border:1px solid var(--b);font-size:.76rem;color:#e2e8f0}.sk.r{border-color:rgba(255,42,109,.45);color:#ff85ab}
 .sh{text-align:center;margin-bottom:16px}.sh h2{font-size:1.38rem;margin-bottom:6px}
 .line{width:64px;height:3px;border-radius:4px;margin:0 auto;background:linear-gradient(90deg,var(--r),var(--p))}
-.card,.box{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:18px;backdrop-filter:blur(7px);transition:.3s}
+.card,.box{border:1px solid var(--b);padding:18px;transition:.3s}
 .card:hover{transform:translateY(-3px);border-color:var(--r);box-shadow:0 0 20px rgba(255,42,109,.28)}
 .cards{display:flex;flex-direction:column;gap:14px}
 .ctop{display:flex;justify-content:space-between;margin-bottom:10px}
@@ -53,7 +59,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--r)}
 </style>
 </head>
 <body>
-<canvas id="net"></canvas>
+<canvas id="net"></canvas><div class="lazer"></div>
 <nav><a href="#" class="logo"><div class="av">ÖS</div><span>ÖMER SİBER</span></a><div style="display:flex;gap:8px"><button class="ibtn" onclick="acArac()">🛡️</button><button class="ibtn" id="tBtn">🎨</button><button class="ibtn" id="mBtn">☰</button></div></nav>
 <div class="menu" id="mBox"><button onclick="acArac();kapatMenu()">🛡️ Siber Araçlar</button><a href="#projeler" onclick="kapatMenu()">⚡ Projeler</a><a href="#takip" onclick="kapatMenu()">📦 Sipariş Takip</a><a href="#iletisim" onclick="kapatMenu()">📩 İletişim</a><a href="/admin">🔐 Admin Panel</a></div>
 <div class="wrap">
@@ -73,15 +79,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--r)}
 <div class="card"><div class="ctop"><span class="tag rd">Cyber Security</span><span>&lt;/&gt;</span></div><h3>Cyber Security – TOOLKİT</h3><p>Port tarama, dizin keşfi ve güvenlik denetimi sunan Python &amp; Linux tabanlı analiz aracı.</p><div class="cfoot"><span>Python / Linux</span><a href="#iletisim" class="dlink" style="color:var(--r)">Talep Et →</a></div></div>
 <div class="card"><div class="ctop"><span class="tag">Automation</span><span>⚡</span></div><h3>Telegram &amp; Cloud Bot Engine</h3><p>Web sitelerini anlık olarak Telegram ve Cloudflare D1 veritabanına bağlayan bulut otomasyonu.</p><div class="cfoot"><span>Node.js / Workers / D1</span><a href="#iletisim" class="dlink">Talep Et →</a></div></div>
 </div>
+</section><form class="box" id="f" style="display:flex;flex-direction:column;gap:11px"><input id="name" placeholder="Adınız / Takma Adınız" required><input id="contact" placeholder="Telegram (@kullanici) veya Telefon" required><select id="service"><option>Cyber Security / Güvenlik Analizi</option><option>Özel Web Sitesi &amp; Tasarım</option><option>Telegram Bot &amp; Otomasyon</option></select><textarea id="message" rows="3" placeholder="Projenizden bahsedin..." required></textarea><button type="submit" class="btn1" id="gBtn">➤ Mesajı Gönder</button><div class="res" id="durum" style="text-align:center;font-weight:700"></div></form>
 </section>
-<section id="takip">
-<div class="sh"><h2>Sipariş Durumu Sorgula</h2><div class="line"></div></div>
-<div class="box"><div class="row"><input id="kodIn" placeholder="Takip Kodunuz (Örn: OS-4821)"><button class="btn1" style="width:auto;padding:0 16px" onclick="sorgula()">Sorgula</button></div><div class="res" id="takipRes"></div></div>
-</section>
-<section id="iletisim">
-<div class="sh"><h2>İletişime Geç</h2><div class="line"></div></div>
-<form class="box" id="f" style="display:flex;flex-direction:column;gap:11px"><input id="name" placeholder="Adınız / Takma Adınız" required><input id="contact" placeholder="Telegram (@kullanici) veya Telefon" required><select id="service"><option>Cyber Security / Güvenlik Analizi</option><option>Özel Web Sitesi &amp; Tasarım</option><option>Telegram Bot &amp; Otomasyon</option></select><textarea id="message" rows="3" placeholder="Projenizden bahsedin..." required></textarea><button type="submit" class="btn1" id="gBtn">➤ Mesajı Gönder</button><div class="res" id="durum" style="text-align:center;font-weight:700"></div></form>
-</section><div class="box"><h3>🔐 Şifre Gücü &amp; Kırılma Analizi</h3><div class="row"><input id="pwIn" placeholder="Test edilecek şifre..." oninput="pwTest(this.value)"></div><div class="res" id="pwRes"></div></div>
+</div>
+<div class="modal" id="aracModal" onclick="if(event.target===this)kapatArac()">
+<div class="mbody">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:var(--p)">🛡️ Siber Laboratuvar</h3><button class="ibtn" onclick="kapatArac()">✕</button></div>
+<div class="box"><h3>🔍 Site Güvenlik Denetleyicisi</h3><div class="row"><input id="scanUrl" placeholder="ornek.com"><button class="btn1" style="width:auto;padding:0 14px" onclick="tara()">Tara</button></div><div class="res" id="scanRes"></div></div>
+<div class="box"><h3>🔐 Şifre Gücü &amp; Kırılma Analizi</h3><div class="row"><input id="pwIn" placeholder="Test edilecek şifre..." oninput="pwTest(this.value)"></div><div class="res" id="pwRes"></div></div>
 </div>
 </div>
 <script>
@@ -105,8 +110,9 @@ document.getElementById("f").onsubmit=async e=>{e.preventDefault();const b=docum
 </body>
 </html>
 
-</div>
-<div class="modal" id="aracModal" onclick="if(event.target===this)kapatArac()">
-<div class="mbody">
-<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:var(--p)">🛡️ Siber Laboratuvar</h3><button class="ibtn" onclick="kapatArac()">✕</button></div>
-<div class="box"><h3>🔍 Site Güvenlik Denetleyicisi</h3><div class="row"><input id="scanUrl" placeholder="ornek.com"><button class="btn1" style="width:auto;padding:0 14px" onclick="tara()">Tara</button></div><div class="res" id="scanRes"></div></div>
+<section id="takip">
+<div class="sh"><h2>Sipariş Durumu Sorgula</h2><div class="line"></div></div>
+<div class="box"><div class="row"><input id="kodIn" placeholder="Takip Kodunuz (Örn: OS-4821)"><button class="btn1" style="width:auto;padding:0 16px" onclick="sorgula()">Sorgula</button></div><div class="res" id="takipRes"></div></div>
+</section>
+<section id="iletisim">
+<div class="sh"><h2>İletişime Geç</h2><div class="line"></div></div>
