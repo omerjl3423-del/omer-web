@@ -1,141 +1,109 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ömer Siber | Dijital Çözümler & Geliştirme</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { color: #e2e8f0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; overflow-x: hidden; }
-    canvas#siber-ag { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; background: radial-gradient(circle at center, #0b132b 0%, #030712 100%); }
-    .container { max-width: 780px; width: 100%; display: flex; flex-direction: column; gap: 24px; }
-    header { text-align: center; padding: 30px 20px; background: rgba(15, 23, 42, 0.65); border-radius: 16px; border: 1px solid rgba(0, 245, 212, 0.3); backdrop-filter: blur(12px); }
-    h1 { font-size: 2.2rem; background: linear-gradient(90deg, #00f5d4, #00bbf9, #9b5de5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
-    .daktilo { color: #94a3b8; font-size: 1.05rem; min-height: 24px; border-right: 2px solid #00f5d4; display: inline-block; padding-right: 6px; animation: imlec 0.8s infinite; }
-    @keyframes imlec { 50% { border-color: transparent; } }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .card { background: rgba(15, 23, 42, 0.65); padding: 20px; border-radius: 14px; border: 1px solid rgba(0, 245, 212, 0.25); backdrop-filter: blur(10px); transition: 0.3s; }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 0 25px rgba(0, 245, 212, 0.45); border-color: #00f5d4; }
-    .card h3 { color: #00f5d4; margin-bottom: 8px; font-size: 1.1rem; }
-    .card p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.5; }
-    form { background: rgba(15, 23, 42, 0.75); padding: 28px; border-radius: 16px; border: 1px solid rgba(0, 245, 212, 0.3); backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 14px; }
-    form h2 { color: #f8fafc; font-size: 1.3rem; margin-bottom: 4px; }
-    input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(2, 6, 23, 0.7); color: #fff; font-size: 0.95rem; outline: none; transition: 0.3s; }
-    input:focus, select:focus, textarea:focus { border-color: #00f5d4; box-shadow: 0 0 12px rgba(0, 245, 212, 0.3); }
-    button { padding: 14px; border: none; border-radius: 10px; background: linear-gradient(90deg, #00f5d4, #00bbf9, #9b5de5); background-size: 200% auto; color: #030712; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.4s; }
-    button:hover { background-position: right center; transform: scale(1.02); box-shadow: 0 0 20px rgba(0, 245, 212, 0.5); }
-    #durum { text-align: center; font-weight: 600; font-size: 0.95rem; min-height: 22px; }
-  </style>
-</head>
-<body>
-  <canvas id="siber-ag"></canvas>
-  <div class="container">
-    <header>
-      <h1>ÖMER SİBER</h1>
-      <div class="daktilo" id="yazi"></div>
-    </header>
-
-    <div class="grid">
-      <div class="card">
-        <h3>⚡ Web Geliştirme</h3>
-        <p>Modern, hızlı ve mobil uyumlu özel web siteleri ve arayüz tasarımları.</p>
-      </div>
-      <div class="card">
-        <h3>🤖 Otomasyon & Bot</h3>
-        <p>Telegram botları, API entegrasyonları ve bulut tabanlı akıllı sistemler.</p>
-      </div>
-      <div class="card">
-        <h3>🛡️ Siber Güvenlik</h3>
-        <p>Sistem analizi, güvenlik testleri ve veri koruma danışmanlığı.</p>
-      </div>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ömer Siber | Cyber Security & Software</title>
+<style>
+:root{--p:#00f59b;--s:#9b5de5;--bg:#070b14;--c:rgba(13,19,33,.8);--b:rgba(0,245,155,.25);--g:rgba(0,245,155,.35)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
+body{background:var(--bg);color:#f1f5f9;min-height:100vh;overflow-x:hidden}
+canvas#net{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 20%,#0d192b 0%,#05080f 100%)}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(7,11,20,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none}
+.av-sm{width:38px;height:38px;border-radius:50%;border:2px solid var(--p);box-shadow:0 0 12px var(--g);display:flex;align-items:center;justify-content:center;background:#0f172a;color:var(--p);font-weight:800}
+.nav-r{display:flex;gap:10px}
+.ibtn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(15,23,42,.9);color:var(--p);cursor:pointer;font-size:1.1rem;transition:.3s}
+.ibtn:hover{border-color:var(--p);box-shadow:0 0 15px var(--g)}
+.menu{display:none;position:fixed;top:70px;right:20px;z-index:60;background:#0d1321;border:1px solid var(--b);border-radius:14px;padding:10px;width:190px}
+.menu.open{display:flex;flex-direction:column;gap:6px}
+.menu a{color:#e2e8f0;text-decoration:none;padding:10px;border-radius:8px;font-weight:600}
+.menu a:hover{background:rgba(0,245,155,.12);color:var(--p)}
+.wrap{max-width:660px;margin:0 auto;padding:30px 20px 70px;display:flex;flex-direction:column;gap:50px}
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ring{width:142px;height:142px;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--p),var(--s));box-shadow:0 0 35px var(--g);animation:flt 4s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ring-in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#1e293b,#070b14);display:flex;align-items:center;justify-content:center;font-size:3.2rem}
+.badge{padding:7px 16px;border-radius:99px;background:rgba(0,245,155,.08);border:1px solid var(--b);color:var(--p);font-size:.82rem;font-family:monospace}
+h1{font-size:2.4rem;font-weight:800}h1 span{color:var(--p);text-shadow:0 0 20px var(--g)}
+.sub{color:#94a3b8;font-family:monospace;min-height:22px}
+.motto{width:100%;padding:16px;border-radius:14px;background:var(--c);border:1px solid rgba(255,255,255,.08);color:#cbd5e1;font-size:.92rem}
+.motto strong{color:var(--p)}
+.btns{width:100%;display:flex;flex-direction:column;gap:12px}
+.btn1,.btn2{width:100%;padding:15px;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:.3s}
+.btn1{border:none;background:linear-gradient(90deg,var(--p),#00bbf9);color:#040812;box-shadow:0 6px 24px var(--g)}
+.btn2{border:1px solid rgba(255,255,255,.12);background:var(--c);color:#fff}
+.btn2:hover{border-color:var(--p);color:var(--p)}
+.sh{text-align:center;margin-bottom:22px}.sh h2{font-size:1.8rem;margin-bottom:8px}
+.line{width:60px;height:4px;border-radius:4px;margin:0 auto;background:linear-gradient(90deg,var(--s),var(--p))}
+.cards{display:flex;flex-direction:column;gap:18px}<body>
+<canvas id="net"></canvas>
+<nav>
+  <a href="#" class="logo"><div class="av-sm">ÖS</div><span>Ömer Siber</span></a>
+  <div class="nav-r"><button class="ibtn" id="tBtn">🎨</button><button class="ibtn" id="mBtn">☰</button></div>
+</nav>
+<div class="menu" id="mBox"><a href="#projeler">⚡ Projeler</a><a href="#iletisim">📩 İletişime Geç</a><a href="/vip">💎 VIP Panel</a></div>
+<div class="wrap">
+  <section class="hero">
+    <div class="ring"><div class="ring-in">👨‍💻</div></div>
+    <div class="badge">&lt; Siber Güvenlik &amp; Yazılım /&gt;</div>
+    <h1>Hi, I'm <span>Ömer Siber</span></h1>
+    <div class="sub" id="tw"></div>
+    <div class="motto"><em>"Eskiler eskiden güzeldi..."</em> — <strong>ama geleceği kodlarla biz yazıyoruz.</strong></div>
+    <div class="btns"><a href="#projeler" class="btn1">&lt;/&gt; Projeleri İncele</a><a href="#iletisim" class="btn2">➤ İletişime Geç</a></div>
+  </section>
+  <section id="projeler">
+    <div class="sh"><h2>Öne Çıkan Projeler</h2><div class="line"></div></div>
+    <div class="cards">
+      <div class="card"><div class="ctop"><span class="tag">Cyber Security</span><span>&lt;/&gt;</span></div><h3>Cyber Security – TOOLKİT</h3><p>Siber güvenlik analizleri ve sistem testleri için geliştirilmiş Python &amp; Linux tabanlı araç seti. Port tarama, dizin keşfi ve güvenlik denetimi sunar.</p><div class="cfoot"><span>Python / Linux / Bash</span><button class="dlink" onclick="acM('Cyber Security – TOOLKİT','Port tarama, dizin keşfi ve zafiyet analizi modüllerini tek terminalde birleştiren özel güvenlik aracı.')">Detay →</button></div></div>
+      <div class="card"><div class="ctop"><span class="tag pr">Automation</span><span>⚡</span></div><h3>Telegram &amp; Cloud Bot Engine</h3><p>Web sitelerini anlık olarak Telegram ve Cloudflare D1 bulut veritabanına bağlayan yüksek hızlı bildirim ve yönetim altyapısı.</p><div class="cfoot"><span>Node.js / Workers / D1</span><button class="dlink" style="color:#c084fc" onclick="acM('Telegram & Cloud Bot Engine','7/24 kesintisiz çalışan, sipariş ve mesajları anında Telegram ve SQL veritabanına aktaran bulut sistemi.')">İncele →</button></div></div>
+      <div class="card"><div class="ctop"><span class="tag">Web System</span><span>🌐</span></div><h3>Modern Neon Portfolyo &amp; VIP</h3><p>Yüksek performanslı, mobil uyumlu, etkileşimli parçacık animasyonlarına ve özel yönetim panellerine sahip yeni nesil web mimarisi.</p><div class="cfoot"><span>HTML5 / Canvas / Vercel</span><button class="dlink" onclick="acM('Modern Neon Portfolyo','Canlı tema değiştirici, siber ağ animasyonu ve özel VIP araç sayfalarıyla güçlendirilmiş web tasarımı.')">Detay →</button></div></div>
     </div>
-
-    <form id="mesajFormu">
-      <h2>📩 İletişim & Sipariş Formu</h2>
-      <input type="text" id="name" placeholder="Adınız / Takma Adınız" required>
-      <input type="text" id="contact" placeholder="İletişim (Telegram @kullanici veya Telefon)" required>
-      <select id="service">
-        <option value="Web Tasarım & Geliştirme">Web Tasarım & Geliştirme</option>
-        <option value="Telegram Bot & Otomasyon">Telegram Bot & Otomasyon</option>
-        <option value="Siber Güvenlik & Danışmanlık">Siber Güvenlik & Danışmanlık</option>
-        <option value="Diğer / Özel İstek">Diğer / Özel İstek</option>
-      </select>
-      <textarea id="message" rows="4" placeholder="Projenizden veya talebinizden kısaca bahsedin..." required></textarea>
-      <button type="submit" id="gonderBtn">🚀 Mesajı Gönder</button>
+  </section>
+  <section id="iletisim">
+    <div class="sh"><h2>İletişime Geç</h2><div class="line"></div></div>
+    <form id="f">
+      <input id="name" placeholder="Adınız / Takma Adınız" required>
+      <input id="contact" placeholder="İletişim (Telegram @kullanici veya Telefon)" required>
+      <select id="service"><option>Cyber Security / Danışmanlık</option><option>Özel Web Sitesi &amp; Tasarım</option><option>Telegram Bot &amp; Otomasyon</option><option>Diğer / Özel Proje</option></select>
+      <textarea id="message" rows="4" placeholder="Projenizden veya talebinizden bahsedin..." required></textarea>
+      <button type="submit" class="btn1" id="gBtn">➤ Mesajı Gönder</button>
       <div id="durum"></div>
     </form>
-  </div>
-
-  <script>
-    const metin = "Modern Web Sistemleri • Telegram Otomasyon • Siber Çözümler";
-    let idx = 0;
-    (function yaz() {
-      if (idx <= metin.length) {
-        document.getElementById("yazi").textContent = metin.slice(0, idx++);
-        setTimeout(yaz, 45);
-      }
-    })();
-
-    const c = document.getElementById("siber-ag"), ctx = c.getContext("2d");
-    let w = c.width = innerWidth, h = c.height = innerHeight, fare = { x: null, y: null };
-    onresize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-    onmousemove = e => { fare.x = e.x; fare.y = e.y; };
-    const noktalar = Array.from({ length: 65 }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - .5) * 1.1, vy: (Math.random() - .5) * 1.1
-    }));
-    (function ciz() {
-      ctx.clearRect(0, 0, w, h);
-      noktalar.forEach((p, i) => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.fillStyle = "#00f5d4";
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
-        for (let j = i + 1; j < noktalar.length; j++) {
-          const d = Math.hypot(p.x - noktalar[j].x, p.y - noktalar[j].y);
-          if (d < 120) {
-            ctx.strokeStyle = `rgba(0,245,212,${1 - d / 120})`;
-            ctx.lineWidth = 0.7;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(noktalar[j].x, noktalar[j].y); ctx.stroke();
-          }
-        }
-        if (fare.x && Math.hypot(p.x - fare.x, p.y - fare.y) < 150) {
-          ctx.strokeStyle = "rgba(155,93,229,0.6)";
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(fare.x, fare.y); ctx.stroke();
-        }
-      });
-      requestAnimationFrame(ciz);
-    })();
-
-    document.getElementById("mesajFormu").onsubmit = async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("gonderBtn"), durum = document.getElementById("durum");
-      btn.disabled = true; btn.textContent = "Gönderiliyor..."; durum.textContent = "";
-      try {
-        const res = await fetch("/api/send", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: document.getElementById("name").value,
-            contact: document.getElementById("contact").value,
-            service: document.getElementById("service").value,
-            message: document.getElementById("message").value
-          })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          durum.style.color = "#00f5d4";
-          durum.textContent = "✓ Mesajınız başarıyla iletildi!";
-          e.target.reset();
-        } else { throw new Error(); }
-      } catch {
-        durum.style.color = "#fb7185";
-        durum.textContent = "Hata oluştu, lütfen tekrar deneyin.";
-      } finally {
-        btn.disabled = false; btn.textContent = "🚀 Mesajı Gönder";
-      }
-    };
-  </script>
+  </section>
+</div>
+<div class="modal" id="pM" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="mbody"><h3 id="mB"></h3><p id="mA"></p><div style="display:flex;gap:10px"><a href="#iletisim" class="btn1" onclick="document.getElementById('pM').classList.remove('show')">Talep Oluştur</a><button class="btn2" onclick="document.getElementById('pM').classList.remove('show')">Kapat</button></div></div>
+</div>
+<script>
+const r=["Software Developer • Cyber Security • IT","Telegram Bot & Cloud Automation","Modern Web & Security Solutions"];let ri=0,ci=0,dl=0;
+(function tw(){const c=r[ri];document.getElementById("tw").textContent=c.slice(0,ci);if(!dl&&ci++===c.length){dl=1;return setTimeout(tw,1500)}if(dl&&ci--===0){dl=0;ri=(ri+1)%r.length}setTimeout(tw,dl?35:65)})();
+const tm=[{p:"#00f59b",s:"#9b5de5",g:"rgba(0,245,155,.35)",b:"rgba(0,245,155,.25)"},{p:"#00bbf9",s:"#f15bb5",g:"rgba(0,187,249,.35)",b:"rgba(0,187,249,.25)"},{p:"#ff2a6d",s:"#05d9e8",g:"rgba(255,42,109,.35)",b:"rgba(255,42,109,.25)"}];let ti=0,pc="#00f59b";
+document.getElementById("tBtn").onclick=()=>{ti=(ti+1)%tm.length;const t=tm[ti];pc=t.p;const d=document.documentElement.style;d.setProperty("--p",t.p);d.setProperty("--s",t.s);d.setProperty("--g",t.g);d.setProperty("--b",t.b)};
+document.getElementById("mBtn").onclick=()=>document.getElementById("mBox").classList.toggle("open");
+function acM(b,a){document.getElementById("mB").textContent=b;document.getElementById("mA").textContent=a;document.getElementById("pM").classList.add("show")}
+const cv=document.getElementById("net"),cx=cv.getContext("2d");let w=cv.width=innerWidth,h=cv.height=innerHeight,ms={x:null,y:null};
+onresize=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight};onmousemove=e=>{ms.x=e.x;ms.y=e.y};
+const pts=Array.from({length:55},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8}));
+(function dr(){cx.clearRect(0,0,w,h);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;cx.fillStyle=pc;cx.beginPath();cx.arc(p.x,p.y,2,0,Math.PI*2);cx.fill();for(let j=i+1;j<pts.length;j++){const d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<130){cx.strokeStyle=pc+Math.floor((1-d/130)*70).toString(16).padStart(2,"0");cx.lineWidth=.8;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke()}}if(ms.x&&Math.hypot(p.x-ms.x,p.y-ms.y)<150){cx.strokeStyle=pc+"88";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(ms.x,ms.y);cx.stroke()}});requestAnimationFrame(dr)})();
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();const b=document.getElementById("gBtn"),dm=document.getElementById("durum");b.disabled=1;b.textContent="Gönderiliyor...";dm.textContent="";try{const rs=await fetch("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("name").value,contact:document.getElementById("contact").value,service:document.getElementById("service").value,message:document.getElementById("message").value})});const dt=await rs.json();if(dt.ok){dm.style.color="var(--p)";dm.textContent="✓ Mesajınız başarıyla iletildi!";e.target.reset()}else throw 0}catch{dm.style.color="#fb7185";dm.textContent="Hata oluştu, lütfen tekrar deneyin."}finally{b.disabled=0;b.textContent="➤ Mesajı Gönder"}};
+</script>
 </body>
 </html>
+
+.card{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:22px;backdrop-filter:blur(12px);transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:var(--p);box-shadow:0 0 22px var(--g)}
+.ctop{display:flex;justify-content:space-between;margin-bottom:14px}
+.tag{padding:5px 12px;border-radius:8px;font-size:.78rem;font-weight:700;background:rgba(0,245,155,.12);color:var(--p)}
+.tag.pr{background:rgba(155,93,229,.18);color:#c084fc}
+.card h3{font-size:1.25rem;margin-bottom:8px}.card p{color:#94a3b8;font-size:.9rem;line-height:1.5;margin-bottom:16px}
+.cfoot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:.82rem;color:#64748b}
+.dlink{background:none;border:none;color:var(--p);font-weight:700;cursor:pointer;font-size:.9rem}
+form{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:13px}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(5,8,15,.9);color:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 12px var(--g)}
+#durum{text-align:center;font-weight:700;min-height:20px}
+.modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(3,6,12,.85);align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}.mbody{background:#0d1321;border:1px solid var(--p);border-radius:18px;max-width:440px;width:100%;padding:24px;box-shadow:0 0 35px var(--g)}
+.mbody h3{color:var(--p);margin-bottom:10px}.mbody p{color:#cbd5e1;font-size:.92rem;line-height:1.5;margin-bottom:18px}
+</style>
+</head>
