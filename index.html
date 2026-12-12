@@ -5,43 +5,57 @@
 <title>Ömer Siber | Cyber Security & Software</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--p:#00f59b;--r:#ff2a6d;--s:#9b5de5;--bg:#05070e;--c:rgba(12,17,30,.52);--b:rgba(0,245,155,.32);--g:rgba(0,245,155,.38)}
+:root{--p:#00f59b;--r:#ff2a6d;--bg:#05070e;--c:rgba(12,17,30,.55);--b:rgba(0,245,155,.32);--g:rgba(0,245,155,.38)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'JetBrains Mono',monospace;scroll-behavior:smooth}
-h1,h2,h3,.logo{font-family:'Orbitron',sans-serif;letter-spacing:.5px}
+h1,h2,h3,.logo{font-family:'Orbitron',sans-serif}
 body{background:var(--bg);color:#f8fafc;min-height:100vh;overflow-x:hidden}
 canvas#net{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 30% 20%,#161229 0%,#081426 55%,#03050a 100%)}
 nav,.wrap,.menu,.modal{position:relative;z-index:2}
-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(5,7,14,.68);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,42,109,.25)}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(5,7,14,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,42,109,.3)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none;font-size:.95rem}
-.av{width:36px;height:36px;border-radius:50%;border:2px solid var(--p);box-shadow:0 0 12px var(--g),0 0 18px rgba(255,42,109,.35);display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.7);color:var(--p);font-weight:900}
-.ibtn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,42,109,.35);background:var(--c);color:var(--p);cursor:pointer;font-size:1rem;transition:.3s}
-.ibtn:hover{border-color:var(--r);box-shadow:0 0 14px rgba(255,42,109,.45)}
-.menu{display:none;position:fixed;top:66px;right:20px;z-index:60;background:rgba(10,15,28,.95);backdrop-filter:blur(14px);border:1px solid var(--r);border-radius:14px;padding:8px;width:195px;box-shadow:0 0 25px rgba(255,42,109,.25)}
-.menu.open{display:flex;flex-direction:column;gap:4px}.menu a,.menu button{background:none;border:none;text-align:left;color:#e2e8f0;text-decoration:none;padding:10px;border-radius:8px;font-size:.85rem;cursor:pointer}.menu a:hover,.menu button:hover{background:rgba(255,42,109,.16);color:#fff}
-.wrap{max-width:630px;margin:0 auto;padding:28px 18px 70px;display:flex;flex-direction:column;gap:40px}
+.av{width:36px;height:36px;border-radius:50%;border:2px solid var(--p);box-shadow:0 0 12px var(--g);display:flex;align-items:center;justify-content:center;background:#0f172a;color:var(--p);font-weight:900}
+.ibtn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,42,109,.4);background:var(--c);color:var(--p);cursor:pointer;font-size:1rem}
+.menu{display:none;position:fixed;top:66px;right:20px;z-index:60;background:#0a0f1c;border:1px solid var(--r);border-radius:14px;padding:8px;width:190px}
+.menu.open{display:flex;flex-direction:column;gap:4px}.menu a,.menu button{background:none;border:none;text-align:left;color:#e2e8f0;text-decoration:none;padding:10px;border-radius:8px;font-size:.85rem;cursor:pointer}
+.wrap{max-width:620px;margin:0 auto;padding:28px 18px 70px;display:flex;flex-direction:column;gap:38px}
 .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-.ring{width:130px;height:130px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--p),var(--r),var(--s));box-shadow:0 0 32px var(--g),0 0 24px rgba(255,42,109,.3);animation:flt 4s ease-in-out infinite}
+.ring{width:128px;height:128px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--p),var(--r),#9b5de5);box-shadow:0 0 30px var(--g);animation:flt 4s ease-in-out infinite}
 @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.ring-in{width:100%;height:100%;border-radius:50%;background:rgba(7,11,20,.8);display:flex;align-items:center;justify-content:center;font-size:2.9rem}
+.ring-in{width:100%;height:100%;border-radius:50%;background:rgba(7,11,20,.85);display:flex;align-items:center;justify-content:center;font-size:2.9rem}
 .badge{padding:6px 14px;border-radius:99px;background:rgba(255,42,109,.12);border:1px solid rgba(255,42,109,.4);color:#ff759f;font-size:.78rem}
-h1{font-size:1.95rem;font-weight:900;text-shadow:0 2px 15px #000}h1 span{background:linear-gradient(90deg,var(--p),#00bbf9,var(--r));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:#cbd5e1;font-size:.86rem;min-height:20px}
-.motto{width:100%;padding:14px;border-radius:14px;background:var(--c);backdrop-filter:blur(7px);border:1px solid rgba(255,42,109,.28);color:#e2e8f0;font-size:.84rem}.motto strong{color:var(--p)}
+h1{font-size:1.95rem;font-weight:900}h1 span{background:linear-gradient(90deg,var(--p),#00bbf9,var(--r));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#cbd5e1;font-size:.85rem;min-height:20px}
+.motto{width:100%;padding:14px;border-radius:14px;background:var(--c);backdrop-filter:blur(7px);border:1px solid rgba(255,42,109,.3);color:#e2e8f0;font-size:.84rem}.motto strong{color:var(--p)}
 .btns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn1,.btn2{padding:13px;border-radius:12px;font-weight:800;font-size:.88rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:.3s}
-.btn1{border:none;background:linear-gradient(90deg,var(--p),#00bbf9);color:#040812;box-shadow:0 4px 20px var(--g)}
-.btn2{border:1px solid rgba(255,42,109,.45);background:var(--c);backdrop-filter:blur(7px);color:#fff}.btn2:hover{border-color:var(--r);box-shadow:0 0 18px rgba(255,42,109,.35)}
+.btn1,.btn2{padding:13px;border-radius:12px;font-weight:800;font-size:.88rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn1{border:none;background:linear-gradient(90deg,var(--p),#00bbf9);color:#040812;box-shadow:0 4px 18px var(--g)}
+.btn2{border:1px solid rgba(255,42,109,.45);background:var(--c);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.st{background:var(--c);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 8px;text-align:center;backdrop-filter:blur(7px)}.st b{display:block;font-family:'Orbitron';font-size:1.1rem;color:var(--p);margin-bottom:4px}.st.red b{color:var(--r)}.st span{font-size:.72rem;color:#94a3b8}
+.st{background:var(--c);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 8px;text-align:center;backdrop-filter:blur(7px)}.st b{display:block;font-family:'Orbitron';font-size:1.05rem;color:var(--p);margin-bottom:4px}.st.rd b{color:var(--r)}.st span{font-size:.72rem;color:#94a3b8}
 .skills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.sk{padding:7px 13px;border-radius:10px;background:var(--c);border:1px solid var(--b);font-size:.78rem;color:#e2e8f0;backdrop-filter:blur(6px)}.sk.r{border-color:rgba(255,42,109,.4);color:#ff85ab}
-.sh{text-align:center;margin-bottom:16px}.sh h2{font-size:1.4rem;margin-bottom:6px}<body></style>
+.sk{padding:7px 12px;border-radius:10px;background:var(--c);border:1px solid var(--b);font-size:.76rem;color:#e2e8f0}.sk.r{border-color:rgba(255,42,109,.45);color:#ff85ab}
+.sh{text-align:center;margin-bottom:16px}.sh h2{font-size:1.38rem;margin-bottom:6px}
+.line{width:64px;height:3px;border-radius:4px;margin:0 auto;background:linear-gradient(90deg,var(--r),var(--p))}
+.card,.box{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:18px;backdrop-filter:blur(7px);transition:.3s}
+.card:hover{transform:translateY(-3px);border-color:var(--r);box-shadow:0 0 20px rgba(255,42,109,.28)}
+.cards{display:flex;flex-direction:column;gap:14px}
+.ctop{display:flex;justify-content:space-between;margin-bottom:10px}
+.tag{padding:4px 10px;border-radius:7px;font-size:.72rem;font-weight:700;background:rgba(0,245,155,.14);color:var(--p)}.tag.rd{background:rgba(255,42,109,.18);color:#ff759f}
+.card h3{font-size:1rem;margin-bottom:6px}.card p{color:#cbd5e1;font-size:.82rem;line-height:1.5;margin-bottom:12px}
+.cfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:.76rem;color:#94a3b8}
+.dlink{color:var(--p);font-weight:700;text-decoration:none}
+.row{display:flex;gap:8px;margin-top:10px}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(4,7,15,.8);color:#fff;font-size:.84rem;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--r)}
+.res{margin-top:10px;font-size:.8rem;color:#e2e8f0}
+.modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(3,5,10,.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}.mbody{background:#0b101d;border:1px solid var(--r);border-radius:18px;max-width:490px;width:100%;padding:22px;display:flex;flex-direction:column;gap:16px}
+</style>
 </head>
 <body>
-  
 <canvas id="net"></canvas>
-<nav><a href="#" class="logo"><div class="av">ÖS</div><span>ÖMER SİBER</span></a><div style="display:flex;gap:8px"><button class="ibtn" onclick="acArac()" title="Siber Araçlar">🛡️</button><button class="ibtn" id="tBtn" title="Tema">🎨</button><button class="ibtn" id="mBtn">☰</button></div></nav>
-<div class="menu" id="mBox"><button onclick="acArac();kapatMenu()">🛡️ Siber Araçlar</button><a href="#projeler" onclick="kapatMenu()">⚡ Projeler</a><a href="#takip" onclick="kapatMenu()">📦 Sipariş Takip</a><a href="#iletisim" onclick="kapatMenu()">📩 İletişim</a><a href="/vip">💎 VIP Panel</a></div>
+<nav><a href="#" class="logo"><div class="av">ÖS</div><span>ÖMER SİBER</span></a><div style="display:flex;gap:8px"><button class="ibtn" onclick="acArac()">🛡️</button><button class="ibtn" id="tBtn">🎨</button><button class="ibtn" id="mBtn">☰</button></div></nav>
+<div class="menu" id="mBox"><button onclick="acArac();kapatMenu()">🛡️ Siber Araçlar</button><a href="#projeler" onclick="kapatMenu()">⚡ Projeler</a><a href="#takip" onclick="kapatMenu()">📦 Sipariş Takip</a><a href="#iletisim" onclick="kapatMenu()">📩 İletişim</a><a href="/admin">🔐 Admin Panel</a></div>
 <div class="wrap">
 <section class="hero">
 <div class="ring"><div class="ring-in">👨‍💻</div></div>
@@ -51,14 +65,8 @@ h1{font-size:1.95rem;font-weight:900;text-shadow:0 2px 15px #000}h1 span{backgro
 <div class="motto"><em>"Herkes ekranın önünü izler..."</em> — <strong>biz arka plandaki sistemi yönetiyoruz.</strong></div>
 <div class="btns"><button class="btn1" onclick="acArac()">🛡️ Siber Araçlar</button><a href="#iletisim" class="btn2">➤ İletişime Geç</a></div>
 </section>
-<div class="stats">
-<div class="st"><b>7/24</b><span>Aktif Bulut</span></div>
-<div class="st red"><b>%100</b><span>Özel Yazılım</span></div>
-<div class="st"><b>0.1sn</b><span>Hızlı API</span></div>
-</div>
-<div class="skills">
-<span class="sk r">🛡️ Siber Güvenlik</span><span class="sk">🐍 Python &amp; Linux</span><span class="sk r">🤖 Telegram Bot API</span><span class="sk">☁️ Cloudflare D1</span><span class="sk">⚡ Modern Web UI</span>
-</div>
+<div class="stats"><div class="st"><b>7/24</b><span>Aktif Bulut</span></div><div class="st rd"><b>%100</b><span>Özel Yazılım</span></div><div class="st"><b>0.1sn</b><span>Hızlı API</span></div></div>
+<div class="skills"><span class="sk r">🛡️ Siber Güvenlik</span><span class="sk">🐍 Python &amp; Linux</span><span class="sk r">🤖 Telegram Bot API</span><span class="sk">☁️ Cloudflare D1</span><span class="sk">⚡ Modern Web UI</span></div>
 <section id="projeler">
 <div class="sh"><h2>Öne Çıkan Projeler</h2><div class="line"></div></div>
 <div class="cards">
@@ -73,13 +81,7 @@ h1{font-size:1.95rem;font-weight:900;text-shadow:0 2px 15px #000}h1 span{backgro
 <section id="iletisim">
 <div class="sh"><h2>İletişime Geç</h2><div class="line"></div></div>
 <form class="box" id="f" style="display:flex;flex-direction:column;gap:11px"><input id="name" placeholder="Adınız / Takma Adınız" required><input id="contact" placeholder="Telegram (@kullanici) veya Telefon" required><select id="service"><option>Cyber Security / Güvenlik Analizi</option><option>Özel Web Sitesi &amp; Tasarım</option><option>Telegram Bot &amp; Otomasyon</option></select><textarea id="message" rows="3" placeholder="Projenizden bahsedin..." required></textarea><button type="submit" class="btn1" id="gBtn">➤ Mesajı Gönder</button><div class="res" id="durum" style="text-align:center;font-weight:700"></div></form>
-</section>
-</div>
-<div class="modal" id="aracModal" onclick="if(event.target===this)kapatArac()">
-<div class="mbody">
-<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:var(--p)">🛡️ Siber Laboratuvar</h3><button class="ibtn" onclick="kapatArac()">✕</button></div>
-<div class="box"><h3>🔍 Site Güvenlik Denetleyicisi</h3><div class="row"><input id="scanUrl" placeholder="ornek.com"><button class="btn1" style="width:auto;padding:0 14px" onclick="tara()">Tara</button></div><div class="res" id="scanRes"></div></div>
-<div class="box"><h3>🔐 Şifre Gücü &amp; Kırılma Analizi</h3><div class="row"><input id="pwIn" placeholder="Test edilecek şifre..." oninput="pwTest(this.value)"></div><div class="res" id="pwRes"></div></div>
+</section><div class="box"><h3>🔐 Şifre Gücü &amp; Kırılma Analizi</h3><div class="row"><input id="pwIn" placeholder="Test edilecek şifre..." oninput="pwTest(this.value)"></div><div class="res" id="pwRes"></div></div>
 </div>
 </div>
 <script>
@@ -102,3 +104,9 @@ document.getElementById("f").onsubmit=async e=>{e.preventDefault();const b=docum
 </script>
 </body>
 </html>
+
+</div>
+<div class="modal" id="aracModal" onclick="if(event.target===this)kapatArac()">
+<div class="mbody">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:var(--p)">🛡️ Siber Laboratuvar</h3><button class="ibtn" onclick="kapatArac()">✕</button></div>
+<div class="box"><h3>🔍 Site Güvenlik Denetleyicisi</h3><div class="row"><input id="scanUrl" placeholder="ornek.com"><button class="btn1" style="width:auto;padding:0 14px" onclick="tara()">Tara</button></div><div class="res" id="scanRes"></div></div>
