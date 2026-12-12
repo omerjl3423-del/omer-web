@@ -1,41 +1,141 @@
-<canvas id="siber-ag" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(circle at center,#0b132b 0%,#030712 100%)"></canvas>
-<style>
-  @keyframes neonNabiz { 0%,100% { box-shadow: 0 0 12px rgba(0,245,212,.3); } 50% { box-shadow: 0 0 28px rgba(0,245,212,.7); } }
-  form, .card, section { backdrop-filter: blur(10px); border: 1px solid rgba(0,245,212,.25) !important; transition: transform .3s ease, box-shadow .3s ease; }
-  form:hover, .card:hover { transform: translateY(-4px); animation: neonNabiz 2s infinite; }
-  button { background: linear-gradient(90deg,#00f5d4,#00bbf9,#9b5de5) !important; background-size: 200% auto; transition: .4s; font-weight: bold; }
-  button:hover { background-position: right center; transform: scale(1.03); }
-</style>
-<script>
-  const c = document.getElementById("siber-ag"), ctx = c.getContext("2d");
-  let w = c.width = innerWidth, h = c.height = innerHeight, fare = { x: null, y: null };
-  onresize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-  onmousemove = e => { fare.x = e.x; fare.y = e.y; };
-  const noktalar = Array.from({ length: 65 }, () => ({
-    x: Math.random() * w, y: Math.random() * h,
-    vx: (Math.random() - .5) * 1.1, vy: (Math.random() - .5) * 1.1
-  }));
-  (function ciz() {
-    ctx.clearRect(0, 0, w, h);
-    noktalar.forEach((p, i) => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      ctx.fillStyle = "#00f5d4";
-      ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
-      for (let j = i + 1; j < noktalar.length; j++) {
-        const d = Math.hypot(p.x - noktalar[j].x, p.y - noktalar[j].y);
-        if (d < 120) {
-          ctx.strokeStyle = `rgba(0,245,212,${1 - d / 120})`;
-          ctx.lineWidth = 0.7;
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(noktalar[j].x, noktalar[j].y); ctx.stroke();
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ömer Siber | Dijital Çözümler & Geliştirme</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { color: #e2e8f0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; overflow-x: hidden; }
+    canvas#siber-ag { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; background: radial-gradient(circle at center, #0b132b 0%, #030712 100%); }
+    .container { max-width: 780px; width: 100%; display: flex; flex-direction: column; gap: 24px; }
+    header { text-align: center; padding: 30px 20px; background: rgba(15, 23, 42, 0.65); border-radius: 16px; border: 1px solid rgba(0, 245, 212, 0.3); backdrop-filter: blur(12px); }
+    h1 { font-size: 2.2rem; background: linear-gradient(90deg, #00f5d4, #00bbf9, #9b5de5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+    .daktilo { color: #94a3b8; font-size: 1.05rem; min-height: 24px; border-right: 2px solid #00f5d4; display: inline-block; padding-right: 6px; animation: imlec 0.8s infinite; }
+    @keyframes imlec { 50% { border-color: transparent; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: rgba(15, 23, 42, 0.65); padding: 20px; border-radius: 14px; border: 1px solid rgba(0, 245, 212, 0.25); backdrop-filter: blur(10px); transition: 0.3s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 0 25px rgba(0, 245, 212, 0.45); border-color: #00f5d4; }
+    .card h3 { color: #00f5d4; margin-bottom: 8px; font-size: 1.1rem; }
+    .card p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.5; }
+    form { background: rgba(15, 23, 42, 0.75); padding: 28px; border-radius: 16px; border: 1px solid rgba(0, 245, 212, 0.3); backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 14px; }
+    form h2 { color: #f8fafc; font-size: 1.3rem; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(2, 6, 23, 0.7); color: #fff; font-size: 0.95rem; outline: none; transition: 0.3s; }
+    input:focus, select:focus, textarea:focus { border-color: #00f5d4; box-shadow: 0 0 12px rgba(0, 245, 212, 0.3); }
+    button { padding: 14px; border: none; border-radius: 10px; background: linear-gradient(90deg, #00f5d4, #00bbf9, #9b5de5); background-size: 200% auto; color: #030712; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.4s; }
+    button:hover { background-position: right center; transform: scale(1.02); box-shadow: 0 0 20px rgba(0, 245, 212, 0.5); }
+    #durum { text-align: center; font-weight: 600; font-size: 0.95rem; min-height: 22px; }
+  </style>
+</head>
+<body>
+  <canvas id="siber-ag"></canvas>
+  <div class="container">
+    <header>
+      <h1>ÖMER SİBER</h1>
+      <div class="daktilo" id="yazi"></div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h3>⚡ Web Geliştirme</h3>
+        <p>Modern, hızlı ve mobil uyumlu özel web siteleri ve arayüz tasarımları.</p>
+      </div>
+      <div class="card">
+        <h3>🤖 Otomasyon & Bot</h3>
+        <p>Telegram botları, API entegrasyonları ve bulut tabanlı akıllı sistemler.</p>
+      </div>
+      <div class="card">
+        <h3>🛡️ Siber Güvenlik</h3>
+        <p>Sistem analizi, güvenlik testleri ve veri koruma danışmanlığı.</p>
+      </div>
+    </div>
+
+    <form id="mesajFormu">
+      <h2>📩 İletişim & Sipariş Formu</h2>
+      <input type="text" id="name" placeholder="Adınız / Takma Adınız" required>
+      <input type="text" id="contact" placeholder="İletişim (Telegram @kullanici veya Telefon)" required>
+      <select id="service">
+        <option value="Web Tasarım & Geliştirme">Web Tasarım & Geliştirme</option>
+        <option value="Telegram Bot & Otomasyon">Telegram Bot & Otomasyon</option>
+        <option value="Siber Güvenlik & Danışmanlık">Siber Güvenlik & Danışmanlık</option>
+        <option value="Diğer / Özel İstek">Diğer / Özel İstek</option>
+      </select>
+      <textarea id="message" rows="4" placeholder="Projenizden veya talebinizden kısaca bahsedin..." required></textarea>
+      <button type="submit" id="gonderBtn">🚀 Mesajı Gönder</button>
+      <div id="durum"></div>
+    </form>
+  </div>
+
+  <script>
+    const metin = "Modern Web Sistemleri • Telegram Otomasyon • Siber Çözümler";
+    let idx = 0;
+    (function yaz() {
+      if (idx <= metin.length) {
+        document.getElementById("yazi").textContent = metin.slice(0, idx++);
+        setTimeout(yaz, 45);
+      }
+    })();
+
+    const c = document.getElementById("siber-ag"), ctx = c.getContext("2d");
+    let w = c.width = innerWidth, h = c.height = innerHeight, fare = { x: null, y: null };
+    onresize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+    onmousemove = e => { fare.x = e.x; fare.y = e.y; };
+    const noktalar = Array.from({ length: 65 }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - .5) * 1.1, vy: (Math.random() - .5) * 1.1
+    }));
+    (function ciz() {
+      ctx.clearRect(0, 0, w, h);
+      noktalar.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.fillStyle = "#00f5d4";
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+        for (let j = i + 1; j < noktalar.length; j++) {
+          const d = Math.hypot(p.x - noktalar[j].x, p.y - noktalar[j].y);
+          if (d < 120) {
+            ctx.strokeStyle = `rgba(0,245,212,${1 - d / 120})`;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(noktalar[j].x, noktalar[j].y); ctx.stroke();
+          }
         }
+        if (fare.x && Math.hypot(p.x - fare.x, p.y - fare.y) < 150) {
+          ctx.strokeStyle = "rgba(155,93,229,0.6)";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(fare.x, fare.y); ctx.stroke();
+        }
+      });
+      requestAnimationFrame(ciz);
+    })();
+
+    document.getElementById("mesajFormu").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("gonderBtn"), durum = document.getElementById("durum");
+      btn.disabled = true; btn.textContent = "Gönderiliyor..."; durum.textContent = "";
+      try {
+        const res = await fetch("/api/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("name").value,
+            contact: document.getElementById("contact").value,
+            service: document.getElementById("service").value,
+            message: document.getElementById("message").value
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          durum.style.color = "#00f5d4";
+          durum.textContent = "✓ Mesajınız başarıyla iletildi!";
+          e.target.reset();
+        } else { throw new Error(); }
+      } catch {
+        durum.style.color = "#fb7185";
+        durum.textContent = "Hata oluştu, lütfen tekrar deneyin.";
+      } finally {
+        btn.disabled = false; btn.textContent = "🚀 Mesajı Gönder";
       }
-      if (fare.x && Math.hypot(p.x - fare.x, p.y - fare.y) < 150) {
-        ctx.strokeStyle = "rgba(155,93,229,0.6)";
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(fare.x, fare.y); ctx.stroke();
-      }
-    });
-    requestAnimationFrame(ciz);
-  })();
-</script>
+    };
+  </script>
+</body>
+</html>
