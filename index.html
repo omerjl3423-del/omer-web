@@ -3,56 +3,59 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ömer Siber | Cyber Security & Software</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Orbitron:wght@700;900" rel="stylesheet">
 <style>
-:root{--p:#00f59b;--s:#9b5de5;--bg:#070b14;--c:rgba(13,19,33,.82);--b:rgba(0,245,155,.25);--g:rgba(0,245,155,.35)}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
+:root{--p:#00f59b;--s:#9b5de5;--bg:#050811;--c:rgba(13,19,33,.78);--b:rgba(0,245,155,.35);--g:rgba(0,245,155,.45)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'JetBrains Mono',monospace;scroll-behavior:smooth}
+h1,h2,h3,.logo{font-family:'Orbitron',sans-serif;letter-spacing:.5px}
 body{background:var(--bg);color:#f1f5f9;min-height:100vh;overflow-x:hidden}
-canvas#net{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 20%,#0d192b 0%,#05080f 100%)}
-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(7,11,20,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+canvas#net{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 25%,#0f213d 0%,#04060d 100%)}
+nav,.wrap,.menu,.modal{position:relative;z-index:2}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(5,8,17,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none}
-.av{width:38px;height:38px;border-radius:50%;border:2px solid var(--p);box-shadow:0 0 12px var(--g);display:flex;align-items:center;justify-content:center;background:#0f172a;color:var(--p);font-weight:800}
-.ibtn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(15,23,42,.9);color:var(--p);cursor:pointer;font-size:1.1rem;transition:.3s}
-.ibtn:hover{border-color:var(--p);box-shadow:0 0 15px var(--g)}
-.menu{display:none;position:fixed;top:70px;right:20px;z-index:60;background:#0d1321;border:1px solid var(--b);border-radius:14px;padding:10px;width:185px}
-.menu.open{display:flex;flex-direction:column;gap:6px}.menu a{color:#e2e8f0;text-decoration:none;padding:10px;border-radius:8px;font-weight:600}.menu a:hover{background:rgba(0,245,155,.12);color:var(--p)}
+.av{width:38px;height:38px;border-radius:50%;border:2px solid var(--p);box-shadow:0 0 14px var(--g);display:flex;align-items:center;justify-content:center;background:#0f172a;color:var(--p);font-weight:900}
+.ibtn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.9);color:var(--p);cursor:pointer;font-size:1.1rem;transition:.3s}
+.ibtn:hover{border-color:var(--p);box-shadow:0 0 16px var(--g)}
+.menu{display:none;position:fixed;top:70px;right:20px;z-index:60;background:#0d1321;border:1px solid var(--b);border-radius:14px;padding:10px;width:190px}
+.menu.open{display:flex;flex-direction:column;gap:6px}.menu a{color:#e2e8f0;text-decoration:none;padding:10px;border-radius:8px;font-size:.88rem}.menu a:hover{background:rgba(0,245,155,.15);color:var(--p)}
 .wrap{max-width:650px;margin:0 auto;padding:30px 20px 70px;display:flex;flex-direction:column;gap:48px}
-.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:15px}
-.ring{width:140px;height:140px;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--p),var(--s));box-shadow:0 0 35px var(--g);animation:flt 4s ease-in-out infinite}
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ring{width:140px;height:140px;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--p),var(--s));box-shadow:0 0 40px var(--g);animation:flt 4s ease-in-out infinite}
 @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .ring-in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#1e293b,#070b14);display:flex;align-items:center;justify-content:center;font-size:3.2rem}
-.badge{padding:7px 16px;border-radius:99px;background:rgba(0,245,155,.08);border:1px solid var(--b);color:var(--p);font-size:.82rem;font-family:monospace}
-h1{font-size:2.4rem;font-weight:800}h1 span{color:var(--p);text-shadow:0 0 20px var(--g)}
-.sub{color:#94a3b8;font-family:monospace;min-height:22px}
-.motto{width:100%;padding:15px;border-radius:14px;background:var(--c);border:1px solid rgba(255,255,255,.08);color:#cbd5e1;font-size:.92rem}.motto strong{color:var(--p)}
+.badge{padding:7px 16px;border-radius:99px;background:rgba(0,245,155,.1);border:1px solid var(--b);color:var(--p);font-size:.8rem}
+h1{font-size:2.1rem;font-weight:900}h1 span{color:var(--p);text-shadow:0 0 24px var(--g)}
+.sub{color:#94a3b8;font-size:.9rem;min-height:22px}
+.motto{width:100%;padding:15px;border-radius:14px;background:var(--c);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;font-size:.86rem}.motto strong{color:var(--p)}
 .btns{width:100%;display:flex;flex-direction:column;gap:12px}
-.btn1,.btn2{width:100%;padding:14px;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:.3s}
-.btn1{border:none;background:linear-gradient(90deg,var(--p),#00bbf9);color:#040812;box-shadow:0 6px 24px var(--g)}
-.btn2{border:1px solid rgba(255,255,255,.12);background:var(--c);color:#fff}.btn2:hover{border-color:var(--p);color:var(--p)}
-.sh{text-align:center;margin-bottom:20px}.sh h2{font-size:1.8rem;margin-bottom:8px}
-.line{width:60px;height:4px;border-radius:4px;margin:0 auto;background:linear-gradient(90deg,var(--s),var(--p))}
+.btn1,.btn2{width:100%;padding:14px;border-radius:12px;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:.3s}
+.btn1{border:none;background:linear-gradient(90deg,var(--p),#00bbf9);color:#040812;box-shadow:0 6px 26px var(--g)}
+.btn2{border:1px solid rgba(255,255,255,.15);background:var(--c);color:#fff}.btn2:hover{border-color:var(--p);color:var(--p)}
+.sh{text-align:center;margin-bottom:20px}.sh h2{font-size:1.55rem;margin-bottom:8px}
+.line{width:64px;height:4px;border-radius:4px;margin:0 auto;background:linear-gradient(90deg,var(--s),var(--p))}
 .cards{display:flex;flex-direction:column;gap:16px}
-.card{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:22px;backdrop-filter:blur(12px);transition:.3s}
-.card:hover{transform:translateY(-4px);border-color:var(--p);box-shadow:0 0 22px var(--g)}
+.card{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:22px;backdrop-filter:blur(10px);transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:var(--p);box-shadow:0 0 25px var(--g)}
 .ctop{display:flex;justify-content:space-between;margin-bottom:12px}
-.tag{padding:5px 12px;border-radius:8px;font-size:.78rem;font-weight:700;background:rgba(0,245,155,.12);color:var(--p)}.tag.pr{background:rgba(155,93,229,.18);color:#c084fc}
-.card h3{font-size:1.25rem;margin-bottom:8px}.card p{color:#94a3b8;font-size:.9rem;line-height:1.5;margin-bottom:14px}
-.cfoot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:.82rem;color:#64748b}
-.dlink{background:none;border:none;color:var(--p);font-weight:700;cursor:pointer;font-size:.9rem}
+.tag{padding:5px 12px;border-radius:8px;font-size:.75rem;font-weight:700;background:rgba(0,245,155,.14);color:var(--p)}.tag.pr{background:rgba(155,93,229,.2);color:#c084fc}
+.card h3{font-size:1.1rem;margin-bottom:8px}.card p{color:#94a3b8;font-size:.86rem;line-height:1.55;margin-bottom:14px}
+.cfoot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:#64748b}
+.dlink{color:var(--p);font-weight:700;text-decoration:none}
 form{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
-input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(5,8,15,.9);color:#fff;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 12px var(--g)}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(5,8,15,.9);color:#fff;font-size:.88rem;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 14px var(--g)}
 #durum{text-align:center;font-weight:700;min-height:20px}
 </style>
 </head>
 <body>
 <canvas id="net"></canvas>
-<nav><a href="#" class="logo"><div class="av">ÖS</div><span>Ömer Siber</span></a><div style="display:flex;gap:10px"><button class="ibtn" id="tBtn">🎨</button><button class="ibtn" id="mBtn">☰</button></div></nav>
+<nav><a href="#" class="logo"><div class="av">ÖS</div><span>ÖMER SİBER</span></a><div style="display:flex;gap:10px"><button class="ibtn" id="tBtn">🎨</button><button class="ibtn" id="mBtn">☰</button></div></nav>
 <div class="menu" id="mBox"><a href="#projeler">⚡ Projeler</a><a href="#iletisim">📩 İletişime Geç</a><a href="/vip">💎 VIP Panel</a></div>
 <div class="wrap">
 <section class="hero">
 <div class="ring"><div class="ring-in">👨‍💻</div></div>
 <div class="badge">&lt; Siber Güvenlik &amp; Yazılım /&gt;</div>
-<h1>Hi, I'm <span>Ömer Siber</span></h1>
+<h1>Hi, I'm <span>ÖMER SİBER</span></h1>
 <div class="sub" id="tw"></div>
 <div class="motto"><em>"Eskiler eskiden güzeldi..."</em> — <strong>ama geleceği kodlarla biz yazıyoruz.</strong></div>
 <div class="btns"><a href="#projeler" class="btn1">&lt;/&gt; Projeleri İncele</a><a href="#iletisim" class="btn2">➤ İletişime Geç</a></div>
@@ -60,9 +63,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 12p
 <section id="projeler">
 <div class="sh"><h2>Öne Çıkan Projeler</h2><div class="line"></div></div>
 <div class="cards">
-<div class="card"><div class="ctop"><span class="tag">Cyber Security</span><span>&lt;/&gt;</span></div><h3>Cyber Security – TOOLKİT</h3><p>Siber güvenlik testleri için geliştirilmiş Python &amp; Linux tabanlı araç seti. Port tarama, dizin keşfi ve güvenlik analizi sunar.</p><div class="cfoot"><span>Python / Linux / Bash</span><a href="#iletisim" class="dlink" style="text-decoration:none">Detay →</a></div></div>
-<div class="card"><div class="ctop"><span class="tag pr">Automation</span><span>⚡</span></div><h3>Telegram &amp; Cloud Bot Engine</h3><p>Web sitelerini anlık olarak Telegram ve Cloudflare D1 bulut veritabanına bağlayan yüksek hızlı bildirim ve yönetim sistemi.</p><div class="cfoot"><span>Node.js / Workers / D1</span><a href="#iletisim" class="dlink" style="color:#c084fc;text-decoration:none">İncele →</a></div></div>
-<div class="card"><div class="ctop"><span class="tag">Web System</span><span>🌐</span></div><h3>Modern Neon Portfolyo &amp; VIP</h3><p>Yüksek performanslı, mobil uyumlu, etkileşimli parçacık animasyonlarına ve özel yönetim panellerine sahip yeni nesil web mimarisi.</p><div class="cfoot"><span>HTML5 / Canvas / Vercel</span><a href="#iletisim" class="dlink" style="text-decoration:none">Detay →</a></div></div>
+<div class="card"><div class="ctop"><span class="tag">Cyber Security</span><span>&lt;/&gt;</span></div><h3>Cyber Security – TOOLKİT</h3><p>Siber güvenlik testleri için geliştirilmiş Python &amp; Linux tabanlı araç seti. Port tarama, dizin keşfi ve güvenlik analizi sunar.</p><div class="cfoot"><span>Python / Linux / Bash</span><a href="#iletisim" class="dlink">Detay →</a></div></div>
+<div class="card"><div class="ctop"><span class="tag pr">Automation</span><span>⚡</span></div><h3>Telegram &amp; Cloud Bot Engine</h3><p>Web sitelerini anlık olarak Telegram ve Cloudflare D1 bulut veritabanına bağlayan yüksek hızlı bildirim ve yönetim sistemi.</p><div class="cfoot"><span>Node.js / Workers / D1</span><a href="#iletisim" class="dlink" style="color:#c084fc">İncele →</a></div></div>
+<div class="card"><div class="ctop"><span class="tag">Web System</span><span>🌐</span></div><h3>Modern Neon Portfolyo &amp; VIP</h3><p>Yüksek performanslı, mobil uyumlu, etkileşimli parçacık animasyonlarına ve özel yönetim panellerine sahip yeni nesil web mimarisi.</p><div class="cfoot"><span>HTML5 / Canvas / Vercel</span><a href="#iletisim" class="dlink">Detay →</a></div></div>
 </div>
 </section>
 <section id="iletisim">
@@ -73,13 +76,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 12p
 <script>
 const r=["Software Developer • Cyber Security • IT","Telegram Bot & Cloud Automation","Modern Web & Security Solutions"];let ri=0,ci=0,dl=0;
 (function tw(){const c=r[ri];document.getElementById("tw").textContent=c.slice(0,ci);if(!dl&&ci++===c.length){dl=1;return setTimeout(tw,1500)}if(dl&&ci--===0){dl=0;ri=(ri+1)%r.length}setTimeout(tw,dl?35:65)})();
-const tm=[{p:"#00f59b",s:"#9b5de5",g:"rgba(0,245,155,.35)",b:"rgba(0,245,155,.25)"},{p:"#00bbf9",s:"#f15bb5",g:"rgba(0,187,249,.35)",b:"rgba(0,187,249,.25)"},{p:"#ff2a6d",s:"#05d9e8",g:"rgba(255,42,109,.35)",b:"rgba(255,42,109,.25)"}];let ti=0,pc="#00f59b";
+const tm=[{p:"#00f59b",s:"#9b5de5",g:"rgba(0,245,155,.45)",b:"rgba(0,245,155,.35)"},{p:"#00bbf9",s:"#f15bb5",g:"rgba(0,187,249,.45)",b:"rgba(0,187,249,.35)"},{p:"#ff2a6d",s:"#05d9e8",g:"rgba(255,42,109,.45)",b:"rgba(255,42,109,.35)"}];let ti=0,pc="#00f59b";
 document.getElementById("tBtn").onclick=()=>{ti=(ti+1)%tm.length;const t=tm[ti];pc=t.p;const d=document.documentElement.style;d.setProperty("--p",t.p);d.setProperty("--s",t.s);d.setProperty("--g",t.g);d.setProperty("--b",t.b)};
 document.getElementById("mBtn").onclick=()=>document.getElementById("mBox").classList.toggle("open");
 const cv=document.getElementById("net"),cx=cv.getContext("2d");let w=cv.width=innerWidth,h=cv.height=innerHeight,ms={x:null,y:null};
 onresize=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight};onmousemove=e=>{ms.x=e.x;ms.y=e.y};
-const pts=Array.from({length:50},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8}));
-(function dr(document.getElementById("f").onsubmit=async e=>{e.preventDefault();const b=document.getElementById("gBtn"),dm=document.getElementById("durum");b.disabled=1;b.textContent="Gönderiliyor...";dm.textContent="";try{const rs=await fetch("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("name").value,contact:document.getElementById("contact").value,service:document.getElementById("service").value,message:document.getElementById("message").value})});const dt=await rs.json();if(dt.ok){dm.style.color="var(--p)";dm.textContent="✓ Mesajınız başarıyla iletildi!";e.target.reset()}else throw 0}catch{dm.style.color="#fb7185";dm.textContent="Hata oluştu, tekrar deneyin."}finally{b.disabled=0;b.textContent="➤ Mesajı Gönder"}};
+const pts=Array.from({length:75},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4}));
+(function dr(){cx.clearRect(0,0,w,h);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;cx.fillStyle=pc;cx.beginPath();cx.arc(p.x,p.y,3,0,Math.PI*2);cx.fill();for(let j=i+1;j<pts.length;j++){const d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<155){cx.strokeStyle=pc+"aa";cx.lineWidth=1.2;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke()}}if(ms.x&&Math.hypot(p.x-ms.x,p.y-ms.y)<180){cx.strokeStyle=pc;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(ms.x,ms.y);cx.stroke()}});requestAnimationFrame(dr)})();
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();const b=document.getElementById("gBtn"),dm=document.getElementById("durum");b.disabled=1;b.textContent="Gönderiliyor...";dm.textContent="";try{const rs=await fetch("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("name").value,contact:document.getElementById("contact").value,service:document.getElementById("service").value,message:document.getElementById("message").value})});const dt=await rs.json();if(dt.ok){dm.style.color="var(--p)";dm.textContent="✓ Mesajınız başarıyla iletildi!";e.target.reset()}else throw 0}catch{dm.style.color="#fb7185";dm.textContent="Hata oluştu, tekrar deneyin."}finally{b.disabled=0;b.textContent="➤ Mesajı Gönder"}};
 </script>
 </body>
 </html>
