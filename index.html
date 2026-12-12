@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ömer Siber | Cyber Security & Software</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Orbitron:wght@700;900" rel="stylesheet">
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--p:#00f59b;--s:#9b5de5;--bg:#050811;--c:rgba(13,19,33,.78);--b:rgba(0,245,155,.35);--g:rgba(0,245,155,.45)}
+:root{--p:#00f59b;--s:#9b5de5;--bg:#050811;--c:rgba(13,19,33,.84);--b:rgba(0,245,155,.32);--g:rgba(0,245,155,.4)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'JetBrains Mono',monospace;scroll-behavior:smooth}
 h1,h2,h3,.logo{font-family:'Orbitron',sans-serif;letter-spacing:.5px}
 body{background:var(--bg);color:#f1f5f9;min-height:100vh;overflow-x:hidden}
 canvas#net{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 25%,#0f213d 0%,#04060d 100%)}
-nav,.wrap,.menu,.modal{position:relative;z-index:2}
-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(5,8,17,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav,.wrap,.menu{position:relative;z-index:2}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(5,8,17,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none}
 .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--p);box-shadow:0 0 14px var(--g);display:flex;align-items:center;justify-content:center;background:#0f172a;color:var(--p);font-weight:900}
 .ibtn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.9);color:var(--p);cursor:pointer;font-size:1.1rem;transition:.3s}
@@ -58,7 +58,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 14p
 <h1>Hi, I'm <span>ÖMER SİBER</span></h1>
 <div class="sub" id="tw"></div>
 <div class="motto"><em>"Herkes ekranın önünü izler..."</em> — <strong>biz arka plandaki sistemi yönetiyoruz.</strong></div>
-
+<div class="btns"><a href="#projeler" class="btn1">&lt;/&gt; Projeleri İncele</a><a href="#iletisim" class="btn2">➤ İletişime Geç</a></div>
 </section>
 <section id="projeler">
 <div class="sh"><h2>Öne Çıkan Projeler</h2><div class="line"></div></div>
@@ -76,13 +76,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 14p
 <script>
 const r=["Software Developer • Cyber Security • IT","Telegram Bot & Cloud Automation","Modern Web & Security Solutions"];let ri=0,ci=0,dl=0;
 (function tw(){const c=r[ri];document.getElementById("tw").textContent=c.slice(0,ci);if(!dl&&ci++===c.length){dl=1;return setTimeout(tw,1500)}if(dl&&ci--===0){dl=0;ri=(ri+1)%r.length}setTimeout(tw,dl?35:65)})();
-const tm=[{p:"#00f59b",s:"#9b5de5",g:"rgba(0,245,155,.45)",b:"rgba(0,245,155,.35)"},{p:"#00bbf9",s:"#f15bb5",g:"rgba(0,187,249,.45)",b:"rgba(0,187,249,.35)"},{p:"#ff2a6d",s:"#05d9e8",g:"rgba(255,42,109,.45)",b:"rgba(255,42,109,.35)"}];let ti=0,pc="#00f59b";
+const tm=[{p:"#00f59b",s:"#9b5de5",g:"rgba(0,245,155,.4)",b:"rgba(0,245,155,.32)"},{p:"#00bbf9",s:"#f15bb5",g:"rgba(0,187,249,.4)",b:"rgba(0,187,249,.32)"},{p:"#ff2a6d",s:"#05d9e8",g:"rgba(255,42,109,.4)",b:"rgba(255,42,109,.32)"}];let ti=0,pc="#00f59b";
 document.getElementById("tBtn").onclick=()=>{ti=(ti+1)%tm.length;const t=tm[ti];pc=t.p;const d=document.documentElement.style;d.setProperty("--p",t.p);d.setProperty("--s",t.s);d.setProperty("--g",t.g);d.setProperty("--b",t.b)};
 document.getElementById("mBtn").onclick=()=>document.getElementById("mBox").classList.toggle("open");
 const cv=document.getElementById("net"),cx=cv.getContext("2d");let w=cv.width=innerWidth,h=cv.height=innerHeight,ms={x:null,y:null};
 onresize=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight};onmousemove=e=>{ms.x=e.x;ms.y=e.y};
-const pts=Array.from({length:75},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4}));
-(function dr(){cx.clearRect(0,0,w,h);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;cx.fillStyle=pc;cx.beginPath();cx.arc(p.x,p.y,3,0,Math.PI*2);cx.fill();for(let j=i+1;j<pts.length;j++){const d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<155){cx.strokeStyle=pc+"aa";cx.lineWidth=1.2;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke()}}if(ms.x&&Math.hypot(p.x-ms.x,p.y-ms.y)<180){cx.strokeStyle=pc;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(ms.x,ms.y);cx.stroke()}});requestAnimationFrame(dr)})();
+const pts=Array.from({length:32},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7}));
+(function dr(){cx.clearRect(0,0,w,h);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;cx.fillStyle=pc+"88";cx.beginPath();cx.arc(p.x,p.y,1.5,0,Math.PI*2);cx.fill();for(let j=i+1;j<pts.length;j++){const d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<115){cx.strokeStyle=pc+"33";cx.lineWidth=.45;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke()}}if(ms.x&&Math.hypot(p.x-ms.x,p.y-ms.y)<140){cx.strokeStyle=pc+"55";cx.lineWidth=.6;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(ms.x,ms.y);cx.stroke()}});requestAnimationFrame(dr)})();
 document.getElementById("f").onsubmit=async e=>{e.preventDefault();const b=document.getElementById("gBtn"),dm=document.getElementById("durum");b.disabled=1;b.textContent="Gönderiliyor...";dm.textContent="";try{const rs=await fetch("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("name").value,contact:document.getElementById("contact").value,service:document.getElementById("service").value,message:document.getElementById("message").value})});const dt=await rs.json();if(dt.ok){dm.style.color="var(--p)";dm.textContent="✓ Mesajınız başarıyla iletildi!";e.target.reset()}else throw 0}catch{dm.style.color="#fb7185";dm.textContent="Hata oluştu, tekrar deneyin."}finally{b.disabled=0;b.textContent="➤ Mesajı Gönder"}};
 </script>
 </body>
