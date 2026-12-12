@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ömer Siber | Admin Panel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#05070e;color:#f1f5f9;padding:25px 16px;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.card{background:rgba(13,19,33,.9);border:1px solid rgba(0,245,155,.3);border-radius:16px;padding:20px}
+h1{color:#00f59b;font-size:1.4rem;margin-bottom:12px}
+input,select{padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#070b14;color:#fff;outline:none}
+button{padding:11px 16px;border-radius:10px;border:none;background:#00f59b;color:#040812;font-weight:800;cursor:pointer}
+button.del{background:#ff2a6d;color:#fff;padding:7px 12px;font-size:.8rem}
+.item{border-top:1px solid rgba(255,255,255,.1);padding:14px 0;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.kod{background:rgba(0,245,155,.15);color:#00f59b;padding:4px 10px;border-radius:6px;font-weight:700;font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="loginBox">
+    <h1>🔐 Ömer Siber Yönetim Paneli</h1>
+    <div style="display:flex;gap:10px"><input type="password" id="pass" placeholder="Admin Şifresi" style="flex:1"><button onclick="yukle()">Giriş Yap</button></div>
+    <div id="err" style="color:#ff2a6d;margin-top:8px;font-size:.85rem"></div>
+  </div>
+  <div class="card" id="panel" style="display:none">
+    <div class="top"><h1>📋 Gelen Sipariş &amp; Mesajlar</h1><button onclick="yukle()">↻ Yenile</button></div>
+    <div id="liste"></div>
+  </div>
+</div>
+<script>
+let sifre="";
+async function yukle(){
+  sifre=document.getElementById("pass").value||sifre;
+  const r=await fetch("/api/send?act=admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-pass":sifre},body:JSON.stringify({action:"list"})});
+  const d=await r.json();
+  if(!d.ok){document.getElementById("err").textContent="Hatalı şifre!";return}
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("panel").style.display="block";
+  document.getElementById("liste").innerHTML=d.results.map(x=>`<div class="item"><div class="top"><div><span class="kod">${x.takip_kodu||"#"+x.id}</span> <strong>${x.name}</strong> (${x.contact})</div><div style="display:flex;gap:6px"><select onchange="durumDegis(${x.id},this.value)"><option ${x.durum==="Alındı"?"selected":""}>Alındı</option><option ${x.durum==="İşleme Alındı"?"selected":""}>İşleme Alındı</option><option ${x.durum==="Tamamlandı"?"selected":""}>Tamamlandı</option></select><button class="del" onclick="sil(${x.id})">Sil</button></div></div><div style="color:#94a3b8;font-size:.85rem">Hizmet: ${x.service}</div><div>${x.message}</div></div>`).join("")||"<p style='margin-top:15px;color:#94a3b8'>Henüz kayıt yok.</p>";
+}
+async function durumDegis(id,durum){await fetch("/api/send?act=admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-pass":sifre},body:JSON.stringify({action:"status",id,durum})});yukle()}
+async function sil(id){if(!confirm("Silinsin mi?"))return;await fetch("/api/send?act=admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-pass":sifre},body:JSON.stringify({action:"delete",id})});yukle()}
+</script>
+</body>
+</html>
