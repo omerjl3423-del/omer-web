@@ -1,130 +1,41 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ömer | Siber Güvenlik & Yazılım</title>
+<canvas id="siber-ag" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(circle at center,#0b132b 0%,#030712 100%)"></canvas>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#090514;color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px;overflow-x:hidden}
-#mx{position:fixed;inset:0;z-index:0;opacity:0;transition:.6s;pointer-events:none}
-#mx.on{opacity:.38}
-.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;opacity:.55;animation:fl 10s infinite alternate}
-.o1{width:340px;height:340px;background:#ec4899;top:-60px;left:-60px}.o2{width:380px;height:380px;background:#8b5cf6;bottom:-80px;right:-60px}.o3{width:260px;height:260px;background:#06b6d4;top:40%;left:55%}
-@keyframes fl{to{transform:translate(35px,-40px) scale(1.15)}}
-.wrap{position:relative;z-index:1;max-width:920px;width:100%;display:grid;gap:22px}
-.box{background:rgba(18,12,36,.75);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:30px;backdrop-filter:blur(18px)}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;padding:6px 14px;border-radius:99px;background:rgba(236,72,153,.2);border:1px solid rgba(236,72,153,.4);color:#67e8f9;margin-bottom:16px}
-.pulse{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 12px #10b981}
-.hero{font-size:2.2rem;font-weight:800;margin-bottom:12px;min-height:54px;display:flex;align-items:center}
-.grad{background:linear-gradient(90deg,#06b6d4,#a855f7,#ec4899,#06b6d4);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:sh 5s linear infinite}
-@keyframes sh{to{background-position:300%}}
-.cur{width:3px;height:34px;background:#ec4899;margin-left:6px}
-p{color:#cbd5e1;line-height:1.6;margin-bottom:20px}
-.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px}
-.st,.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:18px;border-radius:14px}
-.card{display:flex;flex-direction:column;justify-content:space-between;transition:.3s;cursor:pointer}
-.card:hover{transform:translateY(-5px);border-color:#ec4899;box-shadow:0 12px 25px rgba(236,72,153,.2)}
-.price{font-size:1.5rem;font-weight:800;margin:8px 0 12px}
-.price span{font-size:.8rem;color:#94a3b8}
-ul{list-style:none;margin-bottom:16px;display:grid;gap:6px;font-size:.85rem;color:#cbd5e1}
-li::before{content:"✓ ";color:#10b981;font-weight:900}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{padding:11px 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.9rem;cursor:pointer;border:none;color:#fff;transition:.2s}
-.p{background:linear-gradient(135deg,#ec4899,#8b5cf6)}.tg{background:linear-gradient(135deg,#06b6d4,#3b82f6)}.bio{background:linear-gradient(135deg,#10b981,#059669)}.s{background:rgba(255,255,255,.08)}
-form{display:grid;gap:12px;margin-top:14px}
-input,textarea,select{width:100%;padding:12px 14px;border-radius:10px;background:rgba(9,5,20,.75);border:1px solid rgba(255,255,255,.15);color:#fff;outline:none}
-.term{background:rgba(5,3,12,.85);border:1px solid rgba(6,182,212,.35);border-radius:14px;padding:16px;font-family:monospace;font-size:.9rem}
-.term-out{color:#67e8f9;min-height:60px;margin-bottom:10px;white-space:pre-line}
-.term-in{display:flex;align-items:center;gap:8px;color:#ec4899;font-weight:700}
-.term-in input{background:transparent;border:none;padding:0;font-family:monospace;color:#fff}
-.scan{display:flex;gap:10px;margin-top:12px}
-#modal{position:fixed;inset:0;background:rgba(5,3,12,.85);backdrop-filter:blur(10px);z-index:50;display:none;justify-content:center;align-items:center;padding:20px}
-.mbox{background:#120c24;border:1px solid #ec4899;border-radius:20px;max-width:480px;width:100%;padding:28px}
+  @keyframes neonNabiz { 0%,100% { box-shadow: 0 0 12px rgba(0,245,212,.3); } 50% { box-shadow: 0 0 28px rgba(0,245,212,.7); } }
+  form, .card, section { backdrop-filter: blur(10px); border: 1px solid rgba(0,245,212,.25) !important; transition: transform .3s ease, box-shadow .3s ease; }
+  form:hover, .card:hover { transform: translateY(-4px); animation: neonNabiz 2s infinite; }
+  button { background: linear-gradient(90deg,#00f5d4,#00bbf9,#9b5de5) !important; background-size: 200% auto; transition: .4s; font-weight: bold; }
+  button:hover { background-position: right center; transform: scale(1.03); }
 </style>
-</head>
-<body>
-<canvas id="mx"></canvas>
-<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-<div id="modal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="mbox">
-    <h3 id="mt" style="color:#67e8f9;font-size:1.3rem;margin-bottom:6px"></h3>
-    <div id="mp" style="color:#ec4899;font-weight:800;font-size:1.2rem;margin-bottom:14px"></div>
-    <p id="md" style="font-size:.95rem;margin-bottom:20px"></p>
-    <div class="btns"><button class="btn p" id="mb">Bu Paketi Seç & Sipariş Ver</button><button class="btn s" onclick="modal.style.display='none'">Kapat</button></div>
-  </div>
-</div>
-<div class="wrap">
-<div class="box">
-  <div class="badge"><span class="pulse"></span>ÖMER // SİSTEMLER AKTİF & KORUMALI</div>
-  <h1 class="hero"><span id="type" class="grad"></span><span class="cur"></span></h1>
-  <p>Kurumsal DDoS savunma mimarileri, sosyal medya güvenliği, ışık hızında web tasarımları ve özel yazılım çözümleri geliştiriyorum.</p>
-  <div class="stats">
-    <div class="st"><small style="color:#94a3b8">DURUM</small><b style="color:#10b981">● DDoS Kalkanı Aktif</b></div>
-    <div class="st"><small style="color:#94a3b8">ALTYAPI</small><b style="color:#67e8f9">%99.99 Uptime</b></div>
-    <div class="st"><small style="color:#94a3b8">TESLİMAT</small><b style="color:#67e8f9">24 Saat İçinde</b></div>
-  </div>
-  <div class="btns">
-    <a href="https://bionluk.com" target="_blank" class="btn bio">Bionluk Profilim</a>
-    <a href="https://t.me" target="_blank" class="btn tg">Telegram (@omerwebs)</a>
-    <a href="#iletisim" class="btn p">Hızlı Teklif Formu</a>
-    <button class="btn s" onclick="mx.classList.toggle('on')">✨ Neon Matrix Modu</button>
-    <button class="btn s" onclick="cmd('zmeex')">Zmeex - Shadow</button>
-  </div>
-</div>
-<div class="box">
-  <h2 style="font-size:1.15rem;margin-bottom:12px">// Canlı Siber Terminal & Gerçek Site Analizi</h2>
-  <div class="term">
-    <div class="term-out" id="to">Komutlar için 'help' yazıp Enter'a basın...</div>
-    <div class="term-in"><span>omer@cyber:~$</span><input id="ti" placeholder="help, durum, fiyatlar, zmeex..."></div>
-  </div>
-  <div class="scan"><input id="su" placeholder="Gerçek DNS/DDoS kontrolü (örn: google.com)"><button class="btn tg" onclick="sc()">Analiz Et</button></div>
-  <div id="sr" style="margin-top:10px;color:#67e8f9;font-size:.9rem;font-weight:600"></div>
-</div>
-<div class="box">
-  <h2 style="font-size:1.15rem;margin-bottom:6px">// Hizmet Paketleri & Fiyatlar</h2>
-  <p style="font-size:.85rem;margin-bottom:14px">Detaylı bilgi görmek için paketlerin üzerine tıklayın.</p>
-  <div class="grid">
-    <div class="card" style="border-color:#ec4899" onclick="info(0)"><div><h3 style="color:#67e8f9">DDoS & Güvenlik Kalkanı</h3><div class="price">500 TL <span>/ tek sefer</span></div><ul><li>Cloudflare DNS & DDoS</li><li>Kırılmaz SSL (HTTPS)</li><li>Hız & Önbellek Ayarı</li></ul></div><button class="btn p">Ne İşe Yarar? / Seç</button></div>
-    <div class="card" onclick="info(1)"><div><h3 style="color:#67e8f9">Modern Web Sitesi</h3><div class="price">1.500 TL <span>/ başlangıç</span></div><ul><li>Neon & Animasyonlu Tasarım</li><li>Ücretsiz Edge Hosting</li><li>Telegram Sipariş Formu</li></ul></div><button class="btn s">Ne İşe Yarar? / Seç</button></div>
-    <div class="card" onclick="info(2)"><div><h3 style="color:#67e8f9">Link-in-Bio Kartvizit</h3><div class="price">350 TL <span>/ tek sefer</span></div><ul><li>Instagram / TikTok Biyo Sayfası</li><li>Özel Tasarım & Hızlı Açılış</li><li>Ücretsiz Yayınlama</li></ul></div><button class="btn s">Ne İşe Yarar? / Seç</button></div>
-    <div class="card" onclick="info(3)"><div><h3 style="color:#67e8f9">Sosyal Medya 2FA & Koruma</h3><div class="price">400 TL <span>/ kurulum</span></div><ul><li>İki Faktörlü Koruma (2FA)</li><li>Oltalama (Phishing) Kalkanı</li><li>Hesap Kurtarma Ayarları</li></ul></div><button class="btn s">Ne İşe Yarar? / Seç</button></div>
-    <div class="card" onclick="info(4)"><div><h3 style="color:#67e8f9">Site Hızlandırma & CDN</h3><div class="price">450 TL <span>/ optimizasyon</span></div><ul><li>Önbellekleme & Görsel Sıkıştırma</li><li>1-2 Saniye Açılış Hızı</li><li>Google Hız Puanı Artışı</li></ul></div><button class="btn s">Ne İşe Yarar? / Seç</button></div>
-    <div class="card" onclick="info(5)"><div><h3 style="color:#67e8f9">Kurumsal E-Posta & SSL</h3><div class="price">300 TL <span>/ kurulum</span></div><ul><li>info@siteadi.com Yönlendirme</li><li>Güvenlik Başlıkları (HSTS)</li><li>Gmail Entegrasyonu</li></ul></div><button class="btn s">Ne İşe Yarar? / Seç</button></div>
-  </div>
-</div>
-<div class="box" id="iletisim">
-  <h2 style="font-size:1.15rem">// Güvenli Sipariş & İletişim Formu</h2>
-  <form id="cf">
-    <input id="fn" placeholder="Adınız veya Takma Adınız" required>
-    <input id="fc" placeholder="Dönüş Yapılacak E-posta veya @Telegram" required>
-    <select id="ss"><option>DDoS & Güvenlik Kalkanı (500 TL)</option><option>Modern Web Sitesi (1.500 TL)</option><option>Link-in-Bio Kartvizit (350 TL)</option><option>Sosyal Medya 2FA & Koruma (400 TL)</option><option>Site Hızlandırma & CDN (450 TL)</option><option>Kurumsal E-Posta & SSL (300 TL)</option></select>
-    <textarea id="fm" rows="3" placeholder="Projenizden bahsedin..." required></textarea>
-    <button type="submit" class="btn p">Telegram'a Gönder</button>
-    <div id="res" style="color:#67e8f9;font-weight:700"></div>
-  </form>
-</div>
-</div>
 <script>
-const mctx=mx.getContext('2d');let MW=mx.width=innerWidth,MH=mx.height=innerHeight,drops=Array(Math.floor(MW/18)).fill(1);
-setInterval(()=>{if(!mx.classList.contains('on'))return;mctx.fillStyle='rgba(9,5,20,.12)';mctx.fillRect(0,0,MW,MH);mctx.fillStyle='#ec4899';mctx.font='15px monospace';drops.forEach((y,x)=>{mctx.fillText(Math.random()>.5?'1':'0',x*18,y*18);if(y*18>MH&&Math.random()>.97)drops[x]=0;drops[x]++})},50);
-const pkgs=[
-  {t:"DDoS & Güvenlik Kalkanı",p:"500 TL (Tek Seferlik)",v:"DDoS & Güvenlik Kalkanı (500 TL)",d:"Web sitenize yapılan kötü niyetli trafik (DDoS) saldırılarını engeller, sunucunuzun çökmesini önler ve sitenizi kırılmaz HTTPS (SSL) sertifikasıyla koruma altına alır."},
-  {t:"Modern Web Sitesi",p:"1.500 TL (Başlangıç)",v:"Modern Web Sitesi (1.500 TL)",d:"İşletmeniz veya kişisel markanız için aylık sunucu ücreti ödemeden ömür boyu kapanmayacak, yüksek hızlı ve animasyonlu özel web sitesi tasarımıdır."},
-  {t:"Link-in-Bio Kartvizit",p:"350 TL (Tek Seferlik)",v:"Link-in-Bio Kartvizit (350 TL)",d:"Instagram, TikTok veya YouTube biyografinize koyabileceğiniz; tüm sosyal medya hesaplarınızı ve linklerinizi şık bir tasarımla tek sayfada toplayan dijital kartvizittir."},
-  {t:"Sosyal Medya 2FA & Koruma",p:"400 TL (Kurulum)",v:"Sosyal Medya 2FA & Koruma (400 TL)",d:"Sosyal medya hesaplarınızın çalınmasını önlemek için iki faktörlü doğrulama (2FA), kurtarma kodları ve sahte mesajlara karşı güvenlik ayarlarının yapılandırılmasıdır."},
-  {t:"Site Hızlandırma & CDN",p:"450 TL (Optimizasyon)",v:"Site Hızlandırma & CDN (450 TL)",d:"Yavaş açılan web sitenizi dünya genelindeki önbellek (CDN) sunucularına bağlayarak açılış süresini 1-2 saniyenin altına indirir."},
-  {t:"Kurumsal E-Posta & SSL",p:"300 TL (Kurulum)",v:"Kurumsal E-Posta & SSL (300 TL)",d:"Kendi alan adınıza özel (info@siteniz.com) kurumsal e-posta adresleri oluşturur ve gelen tüm maillerin mevcut Gmail kutunuza düşmesini sağlar."}
-];
-function info(idx){const x=pkgs[idx];mt.textContent=x.t;mp.tex
-  tContent=x.p;md.textContent=x.d;mb.onclick=()=>{modal.style.display='none';sel(x.v)};modal.style.display='flex'}
-const w=["Dijital Dünyama Hoş Geldin.","Siber Güvenlik & Yazılım.","Sitelerinizi Koruma Altına Alın."];let i=0,j=0,d=0;
-function tp(){const c=w[i];type.textContent=c.slice(0,j);if(!d&&j<c.length){j++;setTimeout(tp,75)}else if(d&&j>0){j--;setTimeout(tp,40)}else{d=!d;if(!d)i=(i+1)%w.length;setTimeout(tp,d?1600:400)}}tp();
-function sel(v){ss.value=v;iletisim.scrollIntoView({behavior:'smooth'})}
-function cmd(c){const m={help:"Komutlar: durum, fiyatlar, zmeex, iletisim",durum:"[AKTİF] Cloudflare DDoS Kalkanı çalışıyor (%99.99 Uptime).",fiyatlar:"DDoS: 500 TL | Web: 1.500 TL | Link-in-Bio: 350 TL | 2FA: 400 TL | Hız: 450 TL | E-Posta: 300 TL",zmeex:"[ZMEEX - SHADOW] Özel güvenlik modülü yakında!",iletisim:"Aşağıdaki form veya @omerwebs üzerinden ulaşabilirsiniz."};to.textContent="> "+c+"\n"+(m[c.trim().toLowerCase()]||"Komut bulunamadı. 'help' yazın.")}
-ti.onkeydown=e=>{if(e.key==='Enter'&&e.target.value){cmd(e.target.value);e.target.value=''}};
-async function sc(){const u=su.value.trim();if(!u)return;sr.style.color="#67e8f9";sr.textContent="⏳ "+u+" sorgulanıyor...";const f=await fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target:u})});const d=await f.json();if(!d.ok){sr.textContent="❌ Siteye ulaşılamadı.";return}if(d.isCf||d.isBig){sr.style.color="#10b981";sr.textContent="✓ "+d.target+" zaten kurumsal DDoS koruması kullanıyor!"}else{sr.style.color="#f472b6";sr.innerHTML="⚠️ <b>"+d.target+"</b> üzerinde DDoS kalkanı bulunamadı (Sunucu: "+d.srv+"). <u style='cursor:pointer;color:#67e8f9' onclick=\"sel('DDoS & Güvenlik Kalkanı (500 TL)')\">500 TL'ye Korumaya Al &rarr;</u>"}}
-cf.onsubmit=async e=>{e.preventDefault();res.textContent="İletiliyor...";const f=await fetch("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:fn.value,contact:fc.value,service:ss.value,message:fm.value})});const k=await f.json();res.textContent=k.ok?"✓ Siparişiniz Telegram hesabına iletildi!":"Hata oluştu.";if(k.ok)e.target.reset()};
+  const c = document.getElementById("siber-ag"), ctx = c.getContext("2d");
+  let w = c.width = innerWidth, h = c.height = innerHeight, fare = { x: null, y: null };
+  onresize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+  onmousemove = e => { fare.x = e.x; fare.y = e.y; };
+  const noktalar = Array.from({ length: 65 }, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    vx: (Math.random() - .5) * 1.1, vy: (Math.random() - .5) * 1.1
+  }));
+  (function ciz() {
+    ctx.clearRect(0, 0, w, h);
+    noktalar.forEach((p, i) => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.fillStyle = "#00f5d4";
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+      for (let j = i + 1; j < noktalar.length; j++) {
+        const d = Math.hypot(p.x - noktalar[j].x, p.y - noktalar[j].y);
+        if (d < 120) {
+          ctx.strokeStyle = `rgba(0,245,212,${1 - d / 120})`;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(noktalar[j].x, noktalar[j].y); ctx.stroke();
+        }
+      }
+      if (fare.x && Math.hypot(p.x - fare.x, p.y - fare.y) < 150) {
+        ctx.strokeStyle = "rgba(155,93,229,0.6)";
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(fare.x, fare.y); ctx.stroke();
+      }
+    });
+    requestAnimationFrame(ciz);
+  })();
 </script>
-</body>
-</html>
