@@ -4,13 +4,15 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İLKAY Siber | Cyber Security & Software</title>
 <link rel="stylesheet" href="https://googleapis.com">
+
 <style>
 :root{--p:#38bdf8;--r:#8b5cf6;--t:#00f5d4;--bg:#030613;--c:rgba(15,23,42,.55);--b:rgba(56,189,248,.25)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;scroll-behavior:smooth}
 h1,h2,h3,.logo,.btn1,.btn2{font-family:'Rajdhani',sans-serif;letter-spacing:.8px}
 body{background:var(--bg);color:#f8fafc;min-height:100vh;overflow-x:hidden}
 canvas#net{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 0%,#0f1e3d 0%,#050a19 60%,#02040a 100%)}
-.lazer{position:fixed;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--p),var(--t),transparent);box-shadow:0 0 15px var(--p);z-index:1;pointer-events:none;opacity:.5;animation:lz 7s linear infinite}
+.lazer{position:fixed;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#00f5d4,#38bdf8,#8b5cf6,transparent);box-shadow:0 0 18px #00f5d4,0 0 30px #38bdf8;z-index:1;pointer-events:none;opacity:.9;animation:lz 5s linear infinite}
+
 @keyframes lz{0%{top:-5%}100%{top:105%}}
 nav,.wrap,.menu,.modal{position:relative;z-index:2}
 nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(3,6,19,.75);backdrop-filter:blur(16px);border-bottom:1px solid rgba(56,189,248,.18)}
