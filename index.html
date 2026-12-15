@@ -55,7 +55,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 12p
 .res{margin-top:10px;font-size:.85rem;color:#cbd5e1}
 .modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(3,6,19,.85);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}.mbody{background:#0b1224;border:1px solid var(--b);border-radius:18px;max-width:490px;width:100%;padding:22px;display:flex;flex-direction:column;gap:16px}
-</style>
+
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spinLazer{to{--ang:360deg}}
+@keyframes icTarama{0%{transform:translateX(-150%) skewX(-25deg)}55%,100%{transform:translateX(260%) skewX(-25deg)}}
+.motto,.st,.sk,.card,.box,.btn2,.ibtn{position:relative;overflow:hidden;border:1.5px solid transparent !important;background:linear-gradient(rgba(10,16,32,.84),rgba(10,16,32,.84)) padding-box,conic-gradient(from var(--ang),rgba(56,189,248,.12) 0%,rgba(56,189,248,.12) 68%,#00f5d4 82%,#38bdf8 90%,#8b5cf6 96%,rgba(56,189,248,.12) 100%) border-box !important;box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 14px rgba(56,189,248,.2) !important;animation:spinLazer 3.8s linear infinite !important}
+.motto::before,.card::before,.box::before{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,245,212,.14),rgba(56,189,248,.22),transparent);pointer-events:none;animation:icTarama 4.2s ease-in-out infinite}
 
 </style>
 </head>
