@@ -3,23 +3,20 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İLKAY Siber | Cyber Security & Software</title>
-
-
 <style>
-  @import url('https://fonts.googleapis.com'/css2?family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700);
-
-:root{--p:#00f59b;--r:#ff2a6d;--bg:#05070e;--c:rgba(12,17,30,.55);--b:rgba(0,245,155,.32);--g:rgba(0,245,155,.38)}
+@import url('https://googleapis.com');
+:root{--p:#00f59b;--r:#ff2a6d;--bg:#05070e;--c:rgba(12,17,30,.65);--b:rgba(0,245,155,.32);--g:rgba(0,245,155,.38)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'JetBrains Mono',monospace;scroll-behavior:smooth}
-h1,h2,h3,.logo{font-family:'Orbitron',sans-serif}
+h1,h2,.logo{font-family:'Orbitron',sans-serif}
 body{background:var(--bg);color:#f8fafc;min-height:100vh;overflow-x:hidden}
 canvas#net{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 30% 20%,#161229 0%,#081426 55%,#03050a 100%)}
 .lazer{position:fixed;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--r),transparent);box-shadow:0 0 18px var(--r);z-index:1;pointer-events:none;opacity:.65;animation:lz 6s linear infinite}
 @keyframes lz{0%{top:-5%}100%{top:105%}}
 nav,.wrap,.menu,.modal{position:relative;z-index:2}
-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(5,7,14,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,42,109,.3)}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(5,7,14,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,42,109,.3)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none;font-size:.95rem}
 .av{width:36px;height:36px;border-radius:50%;border:2px solid var(--p);box-shadow:0 0 12px var(--g);display:flex;align-items:center;justify-content:center;background:#0f172a;color:var(--p);font-weight:900}
-.ibtn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,42,109,.4);background:var(--c);color:var(--p);cursor:pointer;font-size:1rem}
+.ibtn{width:38px;height:38px;border-radius:10px;background:var(--c);color:var(--p);cursor:pointer;font-size:1rem}
 .menu{display:none;position:fixed;top:66px;right:20px;z-index:60;background:#0a0f1c;border:1px solid var(--r);border-radius:14px;padding:8px;width:190px}
 .menu.open{display:flex;flex-direction:column;gap:4px}.menu a,.menu button{background:none;border:none;text-align:left;color:#e2e8f0;text-decoration:none;padding:10px;border-radius:8px;font-size:.85rem;cursor:pointer}
 .wrap{max-width:620px;margin:0 auto;padding:28px 18px 70px;display:flex;flex-direction:column;gap:38px}
@@ -31,40 +28,38 @@ nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;
 .badge{padding:6px 14px;border-radius:99px;background:rgba(255,42,109,.12);border:1px solid rgba(255,42,109,.4);color:#ff759f;font-size:.78rem}
 h1{font-size:1.95rem;font-weight:900}h1 span{background:linear-gradient(90deg,var(--p),#00bbf9,var(--r));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .sub{color:#cbd5e1;font-size:.85rem;min-height:20px}
-.motto,.card,.box{position:relative;overflow:hidden;background:var(--c);backdrop-filter:blur(7px);border-radius:16px}
-.motto{width:100%;padding:14px;border:1px solid rgba(255,42,109,.3);color:#e2e8f0;font-size:.84rem}.motto strong{color:var(--p)}
-.motto::after,.card::after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,42,109,.18),transparent);animation:shn 5s infinite}
+.motto,.card,.box{position:relative;overflow:hidden;backdrop-filter:blur(8px);border-radius:16px}
+.motto{width:100%;padding:14px}
+.motto::after,.card::after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,42,109,.16),transparent);animation:shn 5s infinite}
 @keyframes shn{0%{left:-100%}40%,100%{left:150%}}
 .btns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn1,.btn2{padding:13px;border-radius:12px;font-weight:800;font-size:.88rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
-.btn1{border:none;background:linear-gradient(90deg,var(--p),#00bbf9);color:#040812;box-shadow:0 4px 18px var(--g)}
-.btn2{border:1px solid rgba(255,42,109,.45);background:var(--c);color:#fff}
+.btn1,.btn2{padding:13px;border-radius:12px;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.st{background:var(--c);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 8px;text-align:center}.st b{display:block;font-family:'Orbitron';font-size:1.05rem;color:var(--p);margin-bottom:4px}.st.rd b{color:var(--r)}.st span{font-size:.72rem;color:#94a3b8}
+.st{border-radius:14px;padding:13px 8px;text-align:center}.st b{display:block;font-family:'Orbitron';font-size:1.05rem;color:var(--p);margin-bottom:4px}.st.rd b{color:var(--r)}.st span{font-size:.72rem;color:#94a3b8}
 .skills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.sk{padding:7px 12px;border-radius:10px;background:var(--c);border:1px solid var(--b);font-size:.76rem;color:#e2e8f0}.sk.r{border-color:rgba(255,42,109,.45);color:#ff85ab}
+.sk{padding:7px 12px;border-radius:10px;font-size:.8rem;color:#e2e8f0}.sk.r{color:#ff85ab}
 .sh{text-align:center;margin-bottom:16px}.sh h2{font-size:1.38rem;margin-bottom:6px}
 .line{width:64px;height:3px;border-radius:4px;margin:0 auto;background:linear-gradient(90deg,var(--r),var(--p))}
-.card,.box{border:1px solid var(--b);padding:18px;transition:.3s}
-.card:hover{transform:translateY(-3px);border-color:var(--r);box-shadow:0 0 20px rgba(255,42,109,.28)}
+.card,.box{padding:18px;transition:.3s}.card:hover{transform:translateY(-3px)}
 .cards{display:flex;flex-direction:column;gap:14px}
 .ctop{display:flex;justify-content:space-between;margin-bottom:10px}
 .tag{padding:4px 10px;border-radius:7px;font-size:.72rem;font-weight:700;background:rgba(0,245,155,.14);color:var(--p)}.tag.rd{background:rgba(255,42,109,.18);color:#ff759f}
-.card h3{font-size:1rem;margin-bottom:6px}.card p{color:#cbd5e1;font-size:.82rem;line-height:1.5;margin-bottom:12px}
 .cfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:.76rem;color:#94a3b8}
 .dlink{color:var(--p);font-weight:700;text-decoration:none}
 .row{display:flex;gap:8px;margin-top:10px}
-input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(4,7,15,.8);color:#fff;font-size:.84rem;outline:none}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(4,7,15,.85);color:#fff;font-size:.85rem;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--r)}
-.res{margin-top:10px;font-size:.8rem;color:#e2e8f0}
+.res{margin-top:10px}
 .modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(3,5,10,.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}.mbody{background:#0b101d;border:1px solid var(--r);border-radius:18px;max-width:490px;width:100%;padding:22px;display:flex;flex-direction:column;gap:16px}@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.modal.show{display:flex}.mbody{background:#0b101d;border:1px solid var(--r);border-radius:18px;max-width:490px;width:100%;padding:22px;display:flex;flex-direction:column;gap:16px}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes laserRun{to{--ang:360deg}}
-.btn1,.btn2,.motto,.st,.sk,.card,.box,.ibtn{border:1.5px solid transparent !important;background:linear-gradient(rgba(10,14,26,.82),rgba(10,14,26,.82)) padding-box,conic-gradient(from var(--ang),rgba(255,42,109,.12) 0%,rgba(255,42,109,.12) 70%,#ff2a6d 88%,#ff8fab 95%,rgba(255,42,109,.12) 100%) border-box !important;box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 10px rgba(255,42,109,.18) !important;animation:laserRun 4.5s linear infinite !important}
-.btn1{background:linear-gradient(90deg,rgba(0,245,155,.16),rgba(255,42,109,.22)) padding-box,conic-gradient(from var(--ang),rgba(255,42,109,.2) 0%,#ff2a6d 85%,#00f59b 95%,rgba(255,42,109,.2) 100%) border-box !important;color:#fff !important}
-.card h3,.box h3,.btn1,.btn2,.sk{font-family:'Space Grotesk',sans-serif !important;letter-spacing:.4px}
-.card p,.res,.motto,.motto em,.motto strong{font-family:'Plus Jakarta Sans',sans-serif !important;font-size:.92rem !important}
+.btn1,.btn2,.motto,.st,.sk,.card,.box,.ibtn{border:1.5px solid transparent;background:linear-gradient(rgba(10,14,26,.82),rgba(10,14,26,.82)) padding-box,conic-gradient(from var(--ang),rgba(255,42,109,.15) 0%,rgba(255,42,109,.15) 70%,#ff2a6d 88%,#ff8fab 95%,rgba(255,42,109,.15) 100%) border-box;box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 10px rgba(255,42,109,.18);animation:laserRun 4.5s linear infinite}
+.btn1{background:linear-gradient(90deg,rgba(0,245,155,.18),rgba(255,42,109,.25)) padding-box,conic-gradient(from var(--ang),rgba(255,42,109,.2) 0%,#ff2a6d 85%,#00f59b 95%,rgba(255,42,109,.2) 100%) border-box}
+.card h3,.box h3,.btn1,.btn2,.sk{font-family:'Trebuchet MS',sans-serif !important;letter-spacing:.5px}
+.card p,.res,.motto,.motto em,.motto strong{font-family:'Segoe UI',system-ui,sans-serif !important;font-size:.92rem !important}
 .motto em{color:#ff759f !important;font-style:normal !important}.motto strong{color:#00f59b !important}
+
 
 </style>
 </head>
@@ -82,47 +77,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--r)}
 <div class="btns"><button class="btn1" onclick="acArac()">🛡️ Siber Araçlar</button><a href="#iletisim" class="btn2">➤ İletişime Geç</a></div>
 </section>
 <div class="stats"><div class="st"><b>7/24</b><span>Aktif Bulut</span></div><div class="st rd"><b>%100</b><span>Özel Yazılım</span></div><div class="st"><b>0.1sn</b><span>Hızlı API</span></div></div>
-<div class="skills"><span class="sk r">🛡️ Siber Güvenlik</span><span class="sk">🐍 Python &amp; Linux</span><span class="sk r">⚡ Cloud &amp; Otomasyon</span><span class="sk">☁️ Cloudflare D1</span><span class="sk">⚡ Modern Web UI</span></div>
+<div class="skills"><span class="sk r">🛡️ Siber Güvenlik</span><span class="sk">🐍 Python &amp; Linux</span><span class="sk r">⚡ Cloud &amp; Otomasyon</span><span class="sk">☁️ Cloudflare D1</span><span class="sk">💻 Modern Web UI</span></div>
 <section id="projeler">
 <div class="sh"><h2>Öne Çıkan Projeler</h2><div class="line"></div></div>
 <div class="cards">
 <div class="card"><div class="ctop"><span class="tag rd">Cyber Security</span><span>&lt;/&gt;</span></div><h3>Cyber Security – TOOLKİT</h3><p>Port tarama, dizin keşfi ve güvenlik denetimi sunan Python &amp; Linux tabanlı analiz aracı.</p><div class="cfoot"><span>Python / Linux</span><a href="#iletisim" class="dlink" style="color:var(--r)">Talep Et →</a></div></div>
-<div class="card"><div class="ctop"><span class="tag">Automation</span><span>⚡</span></div><h3>Cloud Automation Engine</h3><p>Web sitelerini anlık olarak Telegram ve Cloudflare D1 veritabanına bağlayan bulut otomasyonu.</p><div class="cfoot"><span>Node.js / Workers / D1</span><a href="#iletisim" class="dlink">Talep Et →</a></div></div>
-</div>
-</section>
-<section id="takip">
-<div class="sh"><h2>Sipariş Durumu Sorgula</h2><div class="line"></div></div>
-<div class="box"><div class="row"><input id="kodIn" placeholder="Takip Kodunuz (Örn: OS-4821)"><button class="btn1" style="width:auto;padding:0 16px" onclick="sorgula()">Sorgula</button></div><div class="res" id="takipRes"></div></div>
-</section>
-<section id="iletisim">
-<div class="sh"><h2>İletişime Geç</h2><div class="line"></div></div>
-<form class="box" id="f" style="display:flex;flex-direction:column;gap:11px"><input id="name" placeholder="Adınız / Takma Adınız" required><input id="contact" placeholder="Telegram (@kullanici) veya Telefon" required><select id="service"><option>Cyber Security / Güvenlik Analizi</option><option>Özel Web Sitesi &amp; Tasarım</option><option>Telegram Bot &amp; Otomasyon</option></select><textarea id="message" rows="3" placeholder="Projenizden bahsedin..." required></textarea><button type="submit" class="btn1" id="gBtn">➤ Mesajı Gönder</button><div class="res" id="durum" style="text-align:center;font-weight:700"></div></form>
-</section>
-</div>
-<div class="modal" id="aracModal" onclick="if(event.target===this)kapatArac()">
-<div class="mbody">
-<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:var(--p)">🛡️ Siber Laboratuvar</h3><button class="ibtn" onclick="kapatArac()">✕</button></div>
-<div class="box"><h3>🔍 Site Güvenlik Denetleyicisi</h3><div class="row"><input id="scanUrl" placeholder="ornek.com"><button class="btn1" style="width:auto;padding:0 14px" onclick="tara()">Tara</button></div><div class="res" id="scanRes"></div></div>
-<div class="box"><h3>🔐 Şifre Gücü &amp; Kırılma Analizi</h3><div class="row"><input id="pwIn" placeholder="Test edilecek şifre..." oninput="pwTest(this.value)"></div><div class="res" id="pwRes"></div></div>
-</div>
-</div>
-<script>
-const r=["Software Developer • Cyber Security • IT","Telegram Bot & Cloud Automation","Modern Web & Security Solutions"];let ri=0,ci=0,dl=0;
-(function tw(){const c=r[ri];document.getElementById("tw").textContent=c.slice(0,ci);if(!dl&&ci++===c.length){dl=1;return setTimeout(tw,1500)}if(dl&&ci--===0){dl=0;ri=(ri+1)%r.length}setTimeout(tw,dl?35:65)})();
-const tm=[{p:"#00f59b",r:"#ff2a6d",g:"rgba(0,245,155,.38)",b:"rgba(0,245,155,.32)"},{p:"#00bbf9",r:"#ff2a6d",g:"rgba(0,187,249,.38)",b:"rgba(0,187,249,.32)"},{p:"#ff2a6d",r:"#00f59b",g:"rgba(255,42,109,.38)",b:"rgba(255,42,109,.32)"}];let ti=0,pc="#00f59b",rc="#ff2a6d";
-document.getElementById("tBtn").onclick=()=>{ti=(ti+1)%tm.length;const t=tm[ti];pc=t.p;rc=t.r;const d=document.documentElement.style;d.setProperty("--p",t.p);d.setProperty("--r",t.r);d.setProperty("--g",t.g);d.setProperty("--b",t.b)};
-document.getElementById("mBtn").onclick=()=>document.getElementById("mBox").classList.toggle("open");
-function kapatMenu(){document.getElementById("mBox").classList.remove("open")}
-function acArac(){document.getElementById("aracModal").classList.add("show")}
-function kapatArac(){document.getElementById("aracModal").classList.remove("show")}
-function pwTest(v){const o=document.getElementById("pwRes");if(!v){o.textContent="";return}let s=0;if(v.length>=8)s+=25;if(v.length>=12)s+=25;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s+=20;if(/\d/.test(v))s+=15;if(/[^A-Za-z0-9]/.test(v))s+=15;const t=s<40?"Çok Zayıf (Saniyeler sürer)":s<75?"Orta (Birkaç saat/gün)":"Güçlü (Yıllar sürer)";o.innerHTML=`Skor: <strong style="color:var(--p)">%${s}</strong> — ${t}`}
-async function tara(){const u=document.getElementById("scanUrl").value,o=document.getElementById("scanRes");if(!u)return;o.textContent="Taranıyor...";const rs=await fetch("/api/send?act=scan&url="+encodeURIComponent(u));const d=await rs.json();o.innerHTML=d.ok?`Puan: <strong style="color:var(--p)">${d.score}/100</strong> | Sunucu: ${d.server}<br>HTTPS: ${d.checks.https?"✅":"❌"} • HSTS: ${d.checks.hsts?"✅":"❌"} • CSP: ${d.checks.csp?"✅":"❌"} • X-Frame: ${d.checks.xframe?"✅":"❌"}`:"Siteye ulaşılamadı."}
-async function sorgula(){const k=document.getElementById("kodIn").value,o=document.getElementById("takipRes");if(!k)return;o.textContent="Sorgulanıyor...";const rs=await fetch("/api/send?act=track&kod="+encodeURIComponent(k));const d=await rs.json();o.innerHTML=d.ok?`Sipariş: <strong>${d.data.takip_kodu}</strong> (${d.data.service})<br>Durum: <strong style="color:var(--p)">${d.data.durum}</strong>`:"Kayıt bulunamadı."}
-const cv=document.getElementById("net"),cx=cv.getContext("2d");let w=cv.width=innerWidth,h=cv.height=innerHeight,ms={x:null,y:null};
-onresize=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight};onmousemove=e=>{ms.x=e.x;ms.y=e.y};
-const pts=Array.from({length:44},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,red:i%3===0}));
-(function dr(){cx.clearRect(0,0,w,h);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;cx.fillStyle=p.red?rc+"cc":pc+"cc";cx.beginPath();cx.arc(p.x,p.y,2.1,0,Math.PI*2);cx.fill();for(let j=i+1;j<pts.length;j++){const d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<135){cx.strokeStyle=(p.red||pts[j].red)?rc+"55":pc+"55";cx.lineWidth=.85;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke()}}if(ms.x&&Math.hypot(p.x-ms.x,p.y-ms.y)<160){cx.strokeStyle=rc+"99";cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(ms.x,ms.y);cx.stroke()}});requestAnimationFrame(dr)})();
-document.getElementById("f").onsubmit=async e=>{e.preventDefault();const b=document.getElementById("gBtn"),dm=document.getElementById("durum");b.disabled=1;b.textContent="Gönderiliyor...";try{const rs=await fetch("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("name").value,contact:document.getElementById("contact").value,service:document.getElementById("service").value,message:document.getElementById("message").value})});const dt=await rs.json();if(dt.ok){dm.style.color="var(--p)";dm.innerHTML=`✓ İletildi! Takip Kodunuz: <strong>${dt.kod}</strong>`;e.target.reset()}else throw 0}catch{dm.style.color="#fb7185";dm.textContent="Hata oluştu."}finally{b.disabled=0;b.textContent="➤ Mesajı Gönder"}};
-</script>
-</body>
-</html>
