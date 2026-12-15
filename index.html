@@ -55,8 +55,11 @@ input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px
 input:focus,select:focus,textarea:focus{border-color:var(--r)}
 .res{margin-top:10px;font-size:.8rem;color:#e2e8f0}
 .modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(3,5,10,.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}.mbody{background:#0b101d;border:1px solid var(--r);border-radius:18px;max-width:490px;width:100%;padding:22px;display:flex;flex-direction:column;gap:16px}@keyframes redBorderGlow{0%,100%{border-color:#ff2a6d;box-shadow:0 0 10px rgba(255,42,109,.4),inset 0 0 6px rgba(255,42,109,.15)}50%{border-color:#ff5e8e;box-shadow:0 0 22px rgba(255,42,109,.85),inset 0 0 12px rgba(255,42,109,.3)}}
-.btn1,.btn2,.motto,.st,.sk,.card,.box,.ibtn{border:1.5px solid #ff2a6d !important;animation:redBorderGlow 2.6s ease-in-out infinite !important}
+.modal.show{display:flex}.mbody{background:#0b101d;border:1px solid var(--r);border-radius:18px;max-width:490px;width:100%;padding:22px;display:flex;flex-direction:column;gap:16px}@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes fireSpin{to{--ang:360deg}}
+@keyframes dragonBreath{0%,100%{box-shadow:0 0 18px #ff0844,0 0 36px rgba(255,69,0,.6),inset 0 0 14px rgba(255,8,68,.35)}50%{box-shadow:0 0 28px #ff4500,0 0 55px rgba(255,8,68,.9),inset 0 0 22px rgba(255,140,0,.5)}}
+.btn1,.btn2,.motto,.st,.sk,.card,.box,.ibtn{border:3px solid transparent !important;background:linear-gradient(#0a0e1a,#0a0e1a) padding-box,conic-gradient(from var(--ang),#ff0844,#ff4500,#ffae00,#ff0844,#3b000e,#ff0844) border-box !important;animation:fireSpin 3s linear infinite,dragonBreath 2.2s ease-in-out infinite !important}
+.btn1{color:#fff !important;text-shadow:0 0 10px #ff0844}
 
 </style>
 </head>
