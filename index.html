@@ -122,5 +122,14 @@ const pts=Array.from({length:44},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx
 (function dr(){cx.clearRect(0,0,w,h);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;cx.fillStyle=p.red?rc+"cc":pc+"cc";cx.beginPath();cx.arc(p.x,p.y,2.1,0,Math.PI*2);cx.fill();for(let j=i+1;j<pts.length;j++){const d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<135){cx.strokeStyle=(p.red||pts[j].red)?rc+"55":pc+"55";cx.lineWidth=.85;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke()}}if(ms.x&&Math.hypot(p.x-ms.x,p.y-ms.y)<160){cx.strokeStyle=rc+"99";cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(ms.x,ms.y);cx.stroke()}});requestAnimationFrame(dr)})();
 document.getElementById("f").onsubmit=async e=>{e.preventDefault();const b=document.getElementById("gBtn"),dm=document.getElementById("durum");b.disabled=1;b.textContent="Gönderiliyor...";try{const rs=await fetch("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("name").value,contact:document.getElementById("contact").value,service:document.getElementById("service").value,message:document.getElementById("message").value})});const dt=await rs.json();if(dt.ok){dm.style.color="var(--p)";dm.innerHTML=`✓ İletildi! Takip Kodunuz: <strong>${dt.kod}</strong>`;e.target.reset()}else throw 0}catch{dm.style.color="#fb7185";dm.textContent="Hata oluştu."}finally{b.disabled=0;b.textContent="➤ Mesajı Gönder"}};
 </script>
+  <script>
+  fetch("/api/visit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path: location.pathname }),
+    keepalive: true,
+  }).catch(() => {});
+</script>
+
 </body>
 </html>
